@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulir Pengajuan Surat Online — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <!-- Page Banner (Figma 05. Form Pengajuan Surat) -->
+      <section class="ld-page-banner">
+        <div class="ld-container">
+          <div class="ld-breadcrumb">
+            <a href="/index.html">Beranda</a> / <a href="/layanan.html">Layanan</a> / Form Pengajuan Surat
+          </div>
+          <h1 class="ld-banner-title">Formulir Pengajuan Surat Online</h1>
+          <p class="ld-banner-subtitle">
+            Lengkapi data diri, pilih jenis layanan surat, dan unggah dokumen pendukung.
+          </p>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <!-- Receipt Confirmation Card (hidden until submitted) -->
+          <div id="ld-receipt-card" class="ld-form-card d-none mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="ld-badge ld-badge--disetujui"><i class="bi bi-check-circle-fill"></i> Pengajuan Terkirim</span>
+              <span class="ld-badge ld-badge--diproses">Status: Diproses</span>
+            </div>
+            <h2 style="font-size:1.5rem;font-weight:700;">Permohonan Surat Anda Berhasil Dicatat!</h2>
+            <p class="ld-text-muted mb-3">
+              Simpan <strong>Kode Tiket</strong> di bawah ini untuk memantau status verifikasi oleh Perangkat Desa Sukamaju atau saat mengambil salinan surat di Balai Desa.
+            </p>
+            <div class="p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:var(--ld-green-soft);border:1.5px solid var(--ld-green-accent);border-radius:10px;">
+              <div>
+                <div style="font-size:0.8125rem;font-weight:600;color:var(--ld-text-muted);">KODE TIKET PENGAJUAN</div>
+                <div id="receipt-ticket-code" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.75rem;color:var(--ld-green-dark);letter-spacing:0.03em;">
+                  LRD-20261213-0001
+                </div>
+                <div id="receipt-summary" style="font-size:0.875rem;color:var(--ld-text-dark);margin-top:4px;"></div>
+              </div>
+              <button type="button" id="btn-copy-ticket" class="ld-btn-secondary">
+                <i class="bi bi-clipboard"></i> Salin Kode Tiket
+              </button>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              <a id="receipt-track-link" href="/lacak.html" class="ld-btn-primary">Lacak Status Sekarang &rarr;</a>
+              <a href="/login.html" class="ld-btn-secondary">Login Warga untuk Unduh PDF Nanti</a>
+              <button type="button" id="btn-new-submission" class="ld-btn-cream" style="border:1px solid var(--ld-border);">Ajukan Surat Lain</button>
+            </div>
+          </div>
+
+          <!-- Main Submission Form Card -->
+          <form id="ld-submission-form" class="ld-form-card" novalidate>
+            <div id="form-error-alert" class="d-none p-3 mb-4" style="background:var(--ld-status-tolak-bg);color:var(--ld-status-tolak-text);border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <h2 class="mb-3" style="font-size:1.25rem;font-weight:600;">1. Data Diri Pemohon</h2>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 md:col-6">
+                <label for="nik" class="ld-field-label">NIK (16 Digit) *</label>
+                <input id="nik" name="nik" type="text" maxlength="16" inputmode="numeric" class="ld-input" placeholder="3204121506850001" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="nama_pemohon" class="ld-field-label">Nama Lengkap *</label>
+                <input id="nama_pemohon" name="nama_pemohon" type="text" class="ld-input" placeholder="Hendra Wijaya" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="no_hp" class="ld-field-label">No. HP / WhatsApp *</label>
+                <input id="no_hp" name="no_hp" type="tel" class="ld-input" placeholder="0812-3456-7890" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="rt_rw" class="ld-field-label">RT / RW *</label>
+                <select id="rt_rw" name="rt_rw" class="ld-select" required>
+                  <option value="RT 01 / RW 01 (Dusun I)">RT 01 / RW 01 (Dusun I)</option>
+                  <option value="RT 02 / RW 01 (Dusun I)">RT 02 / RW 01 (Dusun I)</option>
+                  <option value="RT 02 / RW 01 (Dusun II)">RT 02 / RW 01 (Dusun II)</option>
+                  <option value="RT 02 / RW 02 (Dusun II)">RT 02 / RW 02 (Dusun II)</option>
+                  <option value="RT 01 / RW 02 (Dusun III)">RT 01 / RW 02 (Dusun III)</option>
+                  <option value="RT 03 / RW 02 (Dusun III)">RT 03 / RW 02 (Dusun III)</option>
+                  <option value="RT 01 / RW 03 (Dusun IV)">RT 01 / RW 03 (Dusun IV)</option>
+                  <option value="RT 02 / RW 03 (Dusun IV)">RT 02 / RW 03 (Dusun IV)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="alamat" class="ld-field-label">Alamat Lengkap *</label>
+                <textarea id="alamat" name="alamat" class="ld-textarea" placeholder="Dusun I, Jl. Melati No. 12, Desa Sukamaju" required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="keperluan" class="ld-field-label">Keperluan / Keterangan Tambahan</label>
+                <input id="keperluan" name="keperluan" type="text" class="ld-input" placeholder="Contoh: Pengajuan beasiswa KIP, pendaftaran kerja, atau legalitas KUR UMKM">
+              </div>
+            </div>
+
+            <h2 class="mb-3 mt-4" style="font-size:1.25rem;font-weight:600;">2. Detail Layanan Surat</h2>
+
+            <div class="mb-3">
+              <label for="service_id" class="ld-field-label">Jenis Layanan Surat *</label>
+              <select id="service_id" name="service_id" class="ld-select" required></select>
+            </div>
+
+            <div id="ld-auto-requirements" class="ld-info-box mb-4">
+              Persyaratan Otomatis: Fotokopi KTP &bull; Fotokopi KK &bull; Surat Pengantar RT/RW
+            </div>
+
+            <h2 class="mb-3" style="font-size:1.25rem;font-weight:600;">3. Unggah Berkas Pendukung</h2>
+
+            <div id="ld-upload-dropzone" class="ld-upload-zone mb-3" role="button" tabindex="0" aria-label="Pilih berkas KTP, KK, dan Pengantar RT/RW">
+              <input id="berkas-input" name="berkas" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="d-none">
+              <div style="font-weight:600;font-size:0.9375rem;color:var(--ld-green-dark);margin-bottom:6px;">
+                <i class="bi bi-cloud-arrow-up me-1"></i> Unggah Foto / Scan KTP, KK, dan Pengantar RT/RW
+              </div>
+              <div style="font-size:0.8125rem;color:var(--ld-text-muted);">
+                Format PDF / JPG / PNG — Maksimal 2 MB per berkas (hingga 5 berkas)
+              </div>
+            </div>
+
+            <div id="ld-file-preview-list" class="d-flex flex-column gap-2 mb-4"></div>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+              <button type="submit" id="btn-submit-surat" class="ld-btn-primary">Kirim Pengajuan Surat &#10003;</button>
+              <a href="/layanan.html" class="ld-btn-secondary">Batal / Kembali</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountPublicChrome } from '/assets/js/public-common.js'
+
+      const user = await mountPublicChrome('pengajuan')
+
+      // Auto-fill if citizen is logged in
+      if (user && user.role === 'warga') {
+        if (user.nik) document.getElementById('nik').value = user.nik
+        if (user.nama) document.getElementById('nama_pemohon').value = user.nama
+        if (user.no_hp) document.getElementById('no_hp').value = user.no_hp
+        if (user.alamat) document.getElementById('alamat').value = user.alamat
+        const rtSelect = document.getElementById('rt_rw')
+        if (user.rt_rw) {
+          const match = Array.from(rtSelect.options).find((o) => o.value.includes(user.rt_rw) || user.rt_rw.includes(o.value))
+          if (match) rtSelect.value = match.value
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search)
+      const preselectedServiceId = params.get('service')
+
+      let servicesList = []
+      const serviceSelect = document.getElementById('service_id')
+      const reqBox = document.getElementById('ld-auto-requirements')
+
+      function updateRequirementsBox() {
+        const selected = servicesList.find((s) => String(s.id) === String(serviceSelect.value))
+        if (!selected) return
+        const joined = selected.persyaratan_list.join(' • ')
+        reqBox.textContent = `Persyaratan Otomatis (${selected.kode} — Estimasi ${selected.estimasi}): ${joined}`
+      }
+
+      const { items } = await apiFetch('/api/services')
+      servicesList = items
+      serviceSelect.innerHTML = items
+        .map((s) => `<option value="${s.id}">${escapeHtml(s.nama)} (${escapeHtml(s.estimasi)})</option>`)
+        .join('')
+      if (preselectedServiceId && items.some((s) => String(s.id) === preselectedServiceId)) {
+        serviceSelect.value = preselectedServiceId
+      }
+      updateRequirementsBox()
+      serviceSelect.addEventListener('change', updateRequirementsBox)
+
+      // File upload dropzone
+      const dropzone = document.getElementById('ld-upload-dropzone')
+      const fileInput = document.getElementById('berkas-input')
+      const fileListEl = document.getElementById('ld-file-preview-list')
+      let selectedFiles = []
+
+      function renderFiles() {
+        if (!selectedFiles.length) {
+          fileListEl.innerHTML = ''
+          return
+        }
+        fileListEl.innerHTML = selectedFiles
+          .map(
+            (f, idx) => `
+            <div class="d-flex align-items-center justify-content-between px-3 py-2" style="background:var(--ld-cream-bg);border:1px solid var(--ld-border);border-radius:8px;font-size:0.875rem;">
+              <span><i class="bi bi-file-earmark-check me-2" style="color:var(--ld-green-primary);"></i><strong>${escapeHtml(f.name)}</strong> (${(f.size / 1024).toFixed(0)} KB)</span>
+              <button type="button" data-remove-idx="${idx}" style="background:transparent;border:0;color:var(--ld-status-tolak-text);font-weight:700;cursor:pointer;">Hapus</button>
+            </div>
+          `
+          )
+          .join('')
+        fileListEl.querySelectorAll('[data-remove-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedFiles.splice(Number(btn.dataset.removeIdx), 1)
+            renderFiles()
+          })
+        })
+      }
+
+      function addFiles(files) {
+        const errorBox = document.getElementById('form-error-alert')
+        for (const f of files) {
+          if (selectedFiles.length >= 5) break
+          if (f.size > 2 * 1024 * 1024) {
+            errorBox.textContent = `Berkas "${f.name}" melebihi batas 2 MB.`
+            errorBox.classList.remove('d-none')
+            continue
+          }
+          selectedFiles.push(f)
+        }
+        renderFiles()
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click())
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          fileInput.click()
+        }
+      })
+      fileInput.addEventListener('change', () => {
+        addFiles(Array.from(fileInput.files || []))
+        fileInput.value = ''
+      })
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault()
+        dropzone.classList.add('drag-over')
+      })
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'))
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault()
+        dropzone.classList.remove('drag-over')
+        addFiles(Array.from(e.dataTransfer?.files || []))
+      })
+
+      // Submit handler
+      const form = document.getElementById('ld-submission-form')
+      const receiptCard = document.getElementById('ld-receipt-card')
+      const errorBox = document.getElementById('form-error-alert')
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        errorBox.classList.add('d-none')
+        const btn = document.getElementById('btn-submit-surat')
+        btn.disabled = true
+        btn.textContent = 'Mengirim Pengajuan...'
+
+        try {
+          const fd = new FormData(form)
+          fd.delete('berkas')
+          for (const f of selectedFiles) {
+            fd.append('berkas', f)
+          }
+
+          const res = await apiFetch('/api/submissions', { method: 'POST', body: fd })
+          const sub = res.submission
+          document.getElementById('receipt-ticket-code').textContent = sub.kode_tiket
+          document.getElementById('receipt-summary').textContent = `${sub.nama_pemohon} • ${sub.jenis_surat_nama} • Tanggal ${sub.tanggal_pengajuan}`
+          document.getElementById('receipt-track-link').href = `/lacak.html?q=${encodeURIComponent(sub.kode_tiket)}`
+
+          form.classList.add('d-none')
+          receiptCard.classList.remove('d-none')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } catch (err) {
+          errorBox.textContent = err.message
+          errorBox.classList.remove('d-none')
+        } finally {
+          btn.disabled = false
+          btn.innerHTML = 'Kirim Pengajuan Surat &#10003;'
+        }
+      })
+
+      document.getElementById('btn-copy-ticket').addEventListener('click', async () => {
+        const code = document.getElementById('receipt-ticket-code').textContent.trim()
+        try {
+          await navigator.clipboard.writeText(code)
+          document.getElementById('btn-copy-ticket').innerHTML = '<i class="bi bi-check2"></i> Tersalin!'
+        } catch {
+          window.prompt('Salin Kode Tiket Anda:', code)
+        }
+      })
+
+      document.getElementById('btn-new-submission').addEventListener('click', () => {
+        selectedFiles = []
+        renderFiles()
+        form.reset()
+        updateRequirementsBox()
+        receiptCard.classList.add('d-none')
+        form.classList.remove('d-none')
+      })
+    </script>
+  </body>
+</html>

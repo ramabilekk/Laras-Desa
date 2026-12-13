@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verifikasi Keaslian Dokumen QR — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <section class="ld-page-banner">
+        <div class="ld-container">
+          <div class="ld-breadcrumb"><a href="/index.html">Beranda</a> / Verifikasi Keaslian Surat</div>
+          <h1 class="ld-banner-title">Verifikasi Keaslian Surat Digital (QR Code)</h1>
+          <p class="ld-banner-subtitle">
+            Pastikan keabsahan surat keterangan yang diterbitkan secara resmi oleh Pemerintah Desa Sukamaju.
+          </p>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <div class="ld-form-card mb-4">
+            <form id="verify-form" class="row g-3 align-items-end">
+              <div class="col-12 md:col-5">
+                <label for="verify-ticket" class="ld-field-label">Kode Tiket (LRD-...)</label>
+                <input id="verify-ticket" type="text" class="ld-input" placeholder="LRD-20261209-0001">
+              </div>
+              <div class="col-12 md:col-5">
+                <label for="verify-no" class="ld-field-label">Nomor Surat Resmi (Opsional)</label>
+                <input id="verify-no" type="text" class="ld-input" placeholder="470/001/DS-SKM/XII/2026">
+              </div>
+              <div class="col-12 md:col-2">
+                <button type="submit" class="ld-btn-primary w-100">Verifikasi</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="verify-result" class="d-none ld-form-card"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, formatTanggalIndo, mountPublicChrome } from '/assets/js/public-common.js'
+
+      await mountPublicChrome('verify')
+
+      const ticketInput = document.getElementById('verify-ticket')
+      const noInput = document.getElementById('verify-no')
+      const resultBox = document.getElementById('verify-result')
+
+      async function runVerify(ticket, no) {
+        if (!ticket && !no) return
+        resultBox.classList.remove('d-none')
+        resultBox.innerHTML = `<p class="mb-0 ld-text-muted">Memeriksa database dokumen resmi Desa Sukamaju...</p>`
+        try {
+          const qs = new URLSearchParams()
+          if (ticket) qs.set('ticket', ticket)
+          if (no) qs.set('no', no)
+          const res = await apiFetch(`/api/verify?${qs.toString()}`)
+
+          if (res.valid) {
+            const d = res.document
+            resultBox.innerHTML = `
+              <div class="p-4 mb-4 d-flex align-items-center gap-3" style="background:var(--ld-status-setuju-bg);border:1.5px solid var(--ld-green-primary);border-radius:12px;">
+                <i class="bi bi-patch-check-fill" style="font-size:2.25rem;color:var(--ld-green-dark);"></i>
+                <div>
+                  <div style="font-family:var(--ld-font-display);font-weight:700;font-size:1.125rem;color:var(--ld-green-dark);">${escapeHtml(res.status_label)}</div>
+                  <div style="font-size:0.875rem;color:var(--ld-text-dark);">${escapeHtml(d.instansi)}</div>
+                </div>
+              </div>
+              <div class="row g-3" style="font-size:0.9375rem;">
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Nomor Surat Resmi</span><strong>${escapeHtml(d.nomor_surat)}</strong></div>
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Kode Tiket</span><strong>${escapeHtml(d.kode_tiket)}</strong></div>
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Jenis Dokumen</span><strong>${escapeHtml(d.jenis_surat_nama)}</strong></div>
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Pemohon (Disamarkan)</span><strong>${escapeHtml(d.nama_pemohon_masked)}</strong> (${escapeHtml(d.nik_masked)})</div>
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Tanggal Terbit</span><strong>${escapeHtml(formatTanggalIndo(d.approved_at || d.tanggal_pengajuan))}</strong></div>
+                <div class="col-12 md:col-6"><span class="ld-text-muted d-block">Pejabat Penandatangan</span><strong>${escapeHtml(d.approved_by)}</strong></div>
+              </div>
+            `
+          } else {
+            resultBox.innerHTML = `
+              <div class="p-4 d-flex align-items-center gap-3" style="background:var(--ld-status-tolak-bg);border:1.5px solid var(--ld-status-tolak-text);border-radius:12px;">
+                <i class="bi bi-x-octagon-fill" style="font-size:2.25rem;color:var(--ld-status-tolak-text);"></i>
+                <div>
+                  <div style="font-family:var(--ld-font-display);font-weight:700;font-size:1.125rem;color:var(--ld-status-tolak-text);">${escapeHtml(res.status_label)}</div>
+                  <div style="font-size:0.875rem;color:var(--ld-text-dark);">${escapeHtml(res.message)}</div>
+                </div>
+              </div>
+            `
+          }
+        } catch (err) {
+          resultBox.innerHTML = `<p class="mb-0" style="color:var(--ld-status-tolak-text);">${escapeHtml(err.message)}</p>`
+        }
+      }
+
+      document.getElementById('verify-form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        runVerify(ticketInput.value.trim(), noInput.value.trim())
+      })
+
+      const sp = new URLSearchParams(window.location.search)
+      if (sp.get('ticket') || sp.get('no')) {
+        ticketInput.value = sp.get('ticket') || ''
+        noInput.value = sp.get('no') || ''
+        runVerify(ticketInput.value, noInput.value)
+      }
+    </script>
+  </body>
+</html>

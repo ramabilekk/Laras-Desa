@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form CRUD Berita &amp; Pengumuman — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <div class="ld-admin-panel">
+            <div id="news-form-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <form id="news-crud-form" class="row g-3">
+              <div class="col-12">
+                <label for="judul" class="ld-label">Judul Berita / Pengumuman *</label>
+                <input id="judul" type="text" class="ld-control" placeholder="Musyawarah Desa (Musdes) Penyusunan RKPDes..." required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="kategori" class="ld-label">Kategori *</label>
+                <select id="kategori" class="ld-control">
+                  <option value="Pemerintahan">Pemerintahan</option>
+                  <option value="Kesehatan">Kesehatan</option>
+                  <option value="Kegiatan Warga">Kegiatan Warga</option>
+                  <option value="Pengumuman">Pengumuman</option>
+                  <option value="Pembangunan">Pembangunan</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="tanggal" class="ld-label">Tanggal Publikasi *</label>
+                <input id="tanggal" type="date" class="ld-control" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="aktif" class="ld-label">Status Publikasi</label>
+                <select id="aktif" class="ld-control">
+                  <option value="1">Aktif (Tayang di Portal)</option>
+                  <option value="0">Nonaktif (Draft)</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="badge_visual" class="ld-label">Label Visual Kartu Slide (opsional)</label>
+                <input id="badge_visual" type="text" class="ld-control" placeholder="MUSDES 2026">
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="caption_visual" class="ld-label">Keterangan Visual Kartu Slide</label>
+                <input id="caption_visual" type="text" class="ld-control" placeholder="Ilustrasi / Foto Kegiatan Utama Desa Sukamaju">
+              </div>
+              <div class="col-12">
+                <label for="ringkasan" class="ld-label">Ringkasan Singkat *</label>
+                <textarea id="ringkasan" class="ld-control" required placeholder="Ringkasan 1–2 kalimat untuk tampilan kartu dan slide carousel..."></textarea>
+              </div>
+              <div class="col-12">
+                <label for="konten" class="ld-label">Isi Lengkap Berita *</label>
+                <textarea id="konten" class="ld-control" style="min-height:140px;" required placeholder="Tulis berita lengkap di sini..."></textarea>
+              </div>
+              <div class="col-12">
+                <label class="d-inline-flex align-items-center gap-2" style="font-weight:600;font-size:0.875rem;color:var(--ld-green-dark);cursor:pointer;">
+                  <input id="featured" type="checkbox" style="accent-color:var(--ld-green-dark);width:16px;height:16px;">
+                  Tampilkan sebagai Slide Utama di Carousel Berita
+                </label>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="ld-btn-primary">Simpan Berita &#10003;</button>
+                <a href="/admin/berita.html" class="ld-btn-secondary">Batal</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, mountAdminShell, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      const editId = new URLSearchParams(window.location.search).get('id')
+      await mountAdminShell({
+        activeMenu: 'berita',
+        title: editId ? 'Edit Berita & Pengumuman' : 'Form Tambah Berita Desa',
+        subtitle: 'Berita yang ditandai Carousel Utama akan langsung muncul di slider publik'
+      })
+
+      document.getElementById('tanggal').value = new Date().toISOString().slice(0, 10)
+
+      if (editId) {
+        const { item } = await apiFetch(`/api/admin/news/${editId}`)
+        document.getElementById('judul').value = item.judul || ''
+        document.getElementById('kategori').value = item.kategori || 'Pemerintahan'
+        document.getElementById('tanggal').value = item.tanggal || ''
+        document.getElementById('aktif').value = item.aktif ? '1' : '0'
+        document.getElementById('badge_visual').value = item.badge_visual || ''
+        document.getElementById('caption_visual').value = item.caption_visual || ''
+        document.getElementById('ringkasan').value = item.ringkasan || ''
+        document.getElementById('konten').value = item.konten || ''
+        document.getElementById('featured').checked = Boolean(item.featured)
+      }
+
+      document.getElementById('news-crud-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const payload = {
+          judul: document.getElementById('judul').value.trim(),
+          kategori: document.getElementById('kategori').value,
+          tanggal: document.getElementById('tanggal').value,
+          aktif: document.getElementById('aktif').value === '1',
+          badge_visual: document.getElementById('badge_visual').value.trim(),
+          caption_visual: document.getElementById('caption_visual').value.trim(),
+          ringkasan: document.getElementById('ringkasan').value.trim(),
+          konten: document.getElementById('konten').value.trim(),
+          featured: document.getElementById('featured').checked
+        }
+        try {
+          if (editId) {
+            await apiFetch(`/api/admin/news/${editId}`, { method: 'PUT', body: payload })
+          } else {
+            await apiFetch('/api/admin/news', { method: 'POST', body: payload })
+          }
+          window.location.href = '/admin/berita.html'
+        } catch (err) {
+          showBannerMessage('news-form-msg', err.message, 'error')
+        }
+      })
+    </script>
+  </body>
+</html>

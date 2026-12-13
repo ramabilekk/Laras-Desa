@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form CRUD &amp; Verifikasi Pengajuan Surat — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 10. Admin - CRUD Pengajuan Surat -->
+          <div class="ld-admin-panel">
+            <div id="sub-meta-bar" class="d-none mb-4 p-3 flex-wrap align-items-center justify-content-between gap-2" style="background:var(--ld-cream-bg);border:1px solid var(--ld-border);border-radius:10px;font-size:0.875rem;">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <span><strong>Kode Tiket:</strong> <span id="meta-tiket"></span></span>
+                <span><strong>Nomor Surat:</strong> <span id="meta-nomor" style="color:var(--ld-green-dark);font-weight:700;"></span></span>
+                <span id="meta-nik-match"></span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a id="btn-pdf-sub" href="#" target="_blank" class="d-none ld-action-pill ld-action-pill--pdf"><i class="bi bi-file-earmark-pdf"></i> Cetak / Unduh PDF A4</a>
+                <a id="btn-wa-sub" href="#" target="_blank" rel="noopener" class="d-none ld-action-pill ld-action-pill--wa"><i class="bi bi-whatsapp"></i> Kirim Update via WhatsApp</a>
+              </div>
+            </div>
+
+            <div id="sub-form-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <form id="sub-crud-form" class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="nama_pemohon" class="ld-label">Nama Pemohon *</label>
+                <input id="nama_pemohon" type="text" class="ld-control" placeholder="Siti Aminah" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="service_id" class="ld-label">Jenis Surat *</label>
+                <select id="service_id" class="ld-control" required></select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="nik" class="ld-label">NIK Pemohon (16 Digit) *</label>
+                <input id="nik" type="text" maxlength="16" class="ld-control" placeholder="3204124208900002" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="no_hp" class="ld-label">No. HP / WhatsApp Pemohon *</label>
+                <input id="no_hp" type="tel" class="ld-control" placeholder="0813-2211-4455" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="tanggal_pengajuan" class="ld-label">Tanggal Pengajuan *</label>
+                <input id="tanggal_pengajuan" type="date" class="ld-control" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="status" class="ld-label">Status (Diproses / Disetujui / Ditolak) *</label>
+                <select id="status" class="ld-control" required>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Disetujui">Disetujui (Terbitkan Nomor Surat &amp; PDF)</option>
+                  <option value="Ditolak">Ditolak</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="rt_rw" class="ld-label">RT / RW</label>
+                <input id="rt_rw" type="text" class="ld-control" value="RT 01 / RW 01 (Dusun I)">
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="keperluan" class="ld-label">Keperluan Surat</label>
+                <input id="keperluan" type="text" class="ld-control" placeholder="Keperluan pengajuan surat">
+              </div>
+              <div class="col-12">
+                <label for="alamat" class="ld-label">Alamat Pemohon</label>
+                <input id="alamat" type="text" class="ld-control" placeholder="Dusun I, Desa Sukamaju">
+              </div>
+              <div id="berkas-viewer-wrap" class="col-12 d-none">
+                <label class="ld-label">Berkas Lampiran Unggahan Warga</label>
+                <div id="berkas-viewer-list" class="d-flex flex-wrap gap-2"></div>
+              </div>
+              <div class="col-12">
+                <label for="catatan_admin" class="ld-label">Catatan Verifikasi Admin (wajib diisi jika Ditolak)</label>
+                <textarea id="catatan_admin" class="ld-control" placeholder="Berkas pengantar RT/RW lengkap, siap diverifikasi Kasi Kesejahteraan."></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="ld-btn-primary">Simpan Pengajuan &#10003;</button>
+                <a href="/admin/pengajuan.html" class="ld-btn-secondary">Batal</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      const editId = new URLSearchParams(window.location.search).get('id')
+      await mountAdminShell({
+        activeMenu: 'pengajuan',
+        title: editId ? 'Verifikasi & Edit Pengajuan Surat' : 'Form CRUD Pengajuan Surat',
+        subtitle: 'Kelola pemohon, jenis surat, tanggal, status verifikasi, dan penerbitan surat resmi'
+      })
+
+      const servicesRes = await apiFetch('/api/admin/services')
+      const serviceSelect = document.getElementById('service_id')
+      serviceSelect.innerHTML = servicesRes.items
+        .map((s) => `<option value="${s.id}">${escapeHtml(s.nama)} (${escapeHtml(s.kode)})</option>`)
+        .join('')
+
+      document.getElementById('tanggal_pengajuan').value = new Date().toISOString().slice(0, 10)
+
+      function updateMetaBar(item) {
+        const metaBar = document.getElementById('sub-meta-bar')
+        metaBar.classList.remove('d-none')
+        metaBar.classList.add('d-flex')
+        document.getElementById('meta-tiket').textContent = item.kode_tiket
+        document.getElementById('meta-nomor').textContent = item.nomor_surat || 'Belum diterbitkan (set status ke Disetujui)'
+        document.getElementById('meta-nik-match').innerHTML = item.nik_matched_resident
+          ? `<span class="ld-badge ld-badge--disetujui"><i class="bi bi-check-circle-fill"></i> NIK Cocok Data Warga</span>`
+          : `<span class="ld-badge ld-badge--diproses"><i class="bi bi-exclamation-triangle-fill"></i> NIK Belum Terdata</span>`
+
+        const pdfBtn = document.getElementById('btn-pdf-sub')
+        if (item.status === 'Disetujui') {
+          pdfBtn.href = `/api/submissions/${item.id}/pdf`
+          pdfBtn.classList.remove('d-none')
+        } else {
+          pdfBtn.classList.add('d-none')
+        }
+
+        const waBtn = document.getElementById('btn-wa-sub')
+        if (item.whatsapp_url) {
+          waBtn.href = item.whatsapp_url
+          waBtn.classList.remove('d-none')
+        }
+      }
+
+      if (editId) {
+        const { item } = await apiFetch(`/api/admin/submissions/${editId}`)
+        updateMetaBar(item)
+        document.getElementById('nama_pemohon').value = item.nama_pemohon || ''
+        document.getElementById('service_id').value = item.service_id
+        document.getElementById('nik').value = item.nik || ''
+        document.getElementById('no_hp').value = item.no_hp || ''
+        document.getElementById('tanggal_pengajuan').value = item.tanggal_pengajuan || ''
+        document.getElementById('status').value = item.status || 'Diproses'
+        document.getElementById('rt_rw').value = item.rt_rw || ''
+        document.getElementById('keperluan').value = item.keperluan || ''
+        document.getElementById('alamat').value = item.alamat || ''
+        document.getElementById('catatan_admin').value = item.catatan_admin || ''
+
+        if (item.berkas_files && item.berkas_files.length) {
+          document.getElementById('berkas-viewer-wrap').classList.remove('d-none')
+          document.getElementById('berkas-viewer-list').innerHTML = item.berkas_files
+            .map(
+              (f) => `<a href="${escapeHtml(f.url)}" target="_blank" class="ld-action-pill ld-action-pill--edit"><i class="bi bi-paperclip"></i> ${escapeHtml(f.originalName)}</a>`
+            )
+            .join('')
+        }
+      }
+
+      document.getElementById('sub-crud-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const payload = {
+          nama_pemohon: document.getElementById('nama_pemohon').value.trim(),
+          service_id: Number(document.getElementById('service_id').value),
+          nik: document.getElementById('nik').value.trim(),
+          no_hp: document.getElementById('no_hp').value.trim(),
+          tanggal_pengajuan: document.getElementById('tanggal_pengajuan').value,
+          status: document.getElementById('status').value,
+          rt_rw: document.getElementById('rt_rw').value.trim(),
+          keperluan: document.getElementById('keperluan').value.trim(),
+          alamat: document.getElementById('alamat').value.trim(),
+          catatan_admin: document.getElementById('catatan_admin').value.trim()
+        }
+
+        try {
+          if (editId) {
+            const res = await apiFetch(`/api/admin/submissions/${editId}`, { method: 'PUT', body: payload })
+            updateMetaBar({ ...res.item, nik_matched_resident: true })
+            showBannerMessage('sub-form-msg', `${res.message} ${res.item.nomor_surat ? 'Nomor Surat: ' + res.item.nomor_surat : ''}`, 'success')
+          } else {
+            await apiFetch('/api/admin/submissions', { method: 'POST', body: payload })
+            window.location.href = '/admin/pengajuan.html'
+          }
+        } catch (err) {
+          showBannerMessage('sub-form-msg', err.message, 'error')
+        }
+      })
+    </script>
+  </body>
+</html>

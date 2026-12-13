@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LarasDesa — Pelayanan Administrasi Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <!-- Hero Section (Figma 01 & 01b) -->
+      <section class="ld-hero">
+        <div class="ld-container">
+          <div class="ld-hero-grid">
+            <div>
+              <p class="ld-handwritten mb-2">Melayani Sepenuh Hati</p>
+              <h1 class="ld-hero-title">Pelayanan Administrasi Desa Lebih Mudah, Cepat, dan Transparan</h1>
+              <p class="ld-hero-desc">
+                Urus surat domisili, SKTM, pengantar KTP/KK, hingga surat usaha secara online dari rumah tanpa antre panjang di Balai Desa Sukamaju.
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="/pengajuan.html" class="ld-btn-primary">Ajukan Layanan Sekarang &rarr;</a>
+                <a href="/layanan.html" class="ld-btn-secondary">Lihat Daftar Layanan</a>
+              </div>
+              <div class="d-flex flex-wrap gap-4 mt-4 pt-2" id="ld-hero-stats" style="font-size:0.875rem;color:var(--ld-text-muted);">
+                <span><strong style="color:var(--ld-green-dark);" id="stat-warga">1.248</strong> Warga Terdata</span>
+                <span><strong style="color:var(--ld-green-dark);" id="stat-layanan">5</strong> Layanan Online Aktif</span>
+                <span><strong style="color:var(--ld-green-dark);" id="stat-surat">7</strong> Surat Resmi Terbit</span>
+              </div>
+            </div>
+
+            <div class="ld-hero-visual">
+              <img src="/assets/img/hero-balai-desa.svg" alt="Ilustrasi Balai Desa Sukamaju" width="520" height="330">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Kartu Layanan Terpopuler (4 Kartu Desktop / Compact List Mobile 390px) -->
+      <section class="ld-section pt-2">
+        <div class="ld-container">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <h2 class="ld-section-title mb-0">Layanan Administrasi Terpopuler</h2>
+            <a href="/layanan.html" style="font-family:var(--ld-font-display);font-weight:600;font-size:0.9375rem;color:var(--ld-green-primary);">
+              Lihat Semua Layanan &rarr;
+            </a>
+          </div>
+
+          <!-- Desktop & Tablet 4-Card Grid -->
+          <div id="ld-popular-services-desktop" class="ld-services-grid-4 d-none md:d-grid"></div>
+
+          <!-- Mobile Compact Rows (Exact Figma 01b Mobile 390px pattern) -->
+          <div id="ld-popular-services-mobile" class="d-flex flex-column gap-2 md:d-none"></div>
+        </div>
+      </section>
+
+      <!-- Quick Ticket Tracking Bar -->
+      <section class="py-4">
+        <div class="ld-container">
+          <form id="ld-quick-track-form" class="p-4" style="background:var(--ld-white);border:1.5px solid var(--ld-border);border-radius:12px;">
+            <div class="d-flex flex-column md:d-flex md:flex-row align-items-stretch md:align-items-end justify-content-between gap-3">
+              <div style="flex:1;">
+                <label for="quick-track-input" class="ld-field-label mb-1">
+                  <i class="bi bi-search me-1"></i> Sudah Mengajukan Surat? Lacak Status Permohonan Anda
+                </label>
+                <input id="quick-track-input" type="text" class="ld-input" placeholder="Masukkan Kode Tiket (contoh: LRD-20261209-0001) atau NIK 16 digit...">
+              </div>
+              <button type="submit" class="ld-btn-primary">Lacak Status &rarr;</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section Multimedia — Video Profil / Tutorial (#FFFFFF band) -->
+      <section class="ld-section ld-section--white">
+        <div class="ld-container">
+          <div class="ld-multimedia-grid">
+            <div class="ld-video-box" id="ld-open-video-modal" role="button" tabindex="0" aria-label="Putar panduan video pelayanan digital Desa Sukamaju">
+              <img src="/assets/img/video-panduan.svg" alt="Video Panduan Pelayanan Digital Desa Sukamaju" width="580" height="320">
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <h2 class="mb-0" style="font-size:clamp(1.5rem,2.4vw,1.75rem);font-weight:700;">
+                Panduan Singkat Pelayanan Digital Desa
+              </h2>
+              <p class="mb-1" style="color:var(--ld-text-muted);font-size:1rem;">
+                Simak video profil Balai Desa Sukamaju dan tutorial langkah mengunggah berkas pengajuan surat melalui ponsel maupun komputer.
+              </p>
+
+              <div class="ld-callout">
+                <h4>Gratis Tanpa Pungutan Liar</h4>
+                <p>Seluruh surat pengantar dan keterangan desa tidak dipungut biaya.</p>
+              </div>
+
+              <div class="ld-callout">
+                <h4>Notifikasi Status Transparan</h4>
+                <p>Warga mendapat nomor resi untuk memantau status Diproses/Disetujui.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Cara Kerja 4 Langkah (#F7F0D4 band) -->
+      <section class="ld-section ld-section--cream-panel">
+        <div class="ld-container">
+          <h2 class="ld-section-title text-center">Cara Kerja Pengajuan Layanan</h2>
+          <div class="ld-services-grid-4">
+            <article class="ld-step-card">
+              <div class="ld-step-number">1</div>
+              <h3 class="mb-0" style="font-size:1.125rem;font-weight:600;">Pilih Jenis Layanan</h3>
+              <p class="mb-0" style="font-size:0.875rem;color:var(--ld-text-muted);">
+                Pilih layanan surat yang dibutuhkan dan cek daftar syaratnya.
+              </p>
+            </article>
+            <article class="ld-step-card">
+              <div class="ld-step-number">2</div>
+              <h3 class="mb-0" style="font-size:1.125rem;font-weight:600;">Isi Formulir &amp; Berkas</h3>
+              <p class="mb-0" style="font-size:0.875rem;color:var(--ld-text-muted);">
+                Lengkapi data diri sesuai KTP/KK dan unggah foto berkas.
+              </p>
+            </article>
+            <article class="ld-step-card">
+              <div class="ld-step-number">3</div>
+              <h3 class="mb-0" style="font-size:1.125rem;font-weight:600;">Verifikasi Perangkat</h3>
+              <p class="mb-0" style="font-size:0.875rem;color:var(--ld-text-muted);">
+                Operator desa memeriksa kelengkapan dan memproses tanda tangan.
+              </p>
+            </article>
+            <article class="ld-step-card">
+              <div class="ld-step-number">4</div>
+              <h3 class="mb-0" style="font-size:1.125rem;font-weight:600;">Surat Siap Diambil</h3>
+              <p class="mb-0" style="font-size:0.875rem;color:var(--ld-text-muted);">
+                Tunjukkan nomor resi di loket Balai Desa atau unduh salinan PDF ber-QR.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Panduan Video Interaktif -->
+    <div id="ld-video-modal" class="ld-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="ld-modal-dialog">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h3 id="video-modal-title" class="mb-0" style="font-size:1.25rem;font-weight:700;">Panduan Pengajuan Surat Online Desa Sukamaju</h3>
+          <button type="button" id="ld-close-video-modal" class="ld-btn-secondary" style="padding:6px 12px;min-height:36px;">Tutup</button>
+        </div>
+        <div class="p-4 mb-3" style="background:var(--ld-cream-bg);border:1.5px solid var(--ld-border);border-radius:10px;">
+          <ol class="mb-0 ps-3" style="line-height:1.8;font-size:0.9375rem;">
+            <li><strong>Pilih Layanan:</strong> Buka menu <em>Layanan</em> dan cek berkas persyaratan (KTP, KK, Pengantar RT/RW).</li>
+            <li><strong>Isi Formulir &amp; Unggah Berkas:</strong> Isi NIK 16 digit, nomor WhatsApp aktif, lalu unggah foto/PDF berkas maksimal 2 MB.</li>
+            <li><strong>Catat Kode Tiket LRD:</strong> Setelah terkirim, simpan nomor resi <code>LRD-YYYYMMDD-XXXX</code> untuk pelacakan status.</li>
+            <li><strong>Unduh Surat PDF Resmi:</strong> Masuk ke <em>Dashboard Warga</em> menggunakan NIK untuk mengunduh surat resmi ber-QR Code verifikasi.</li>
+          </ol>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/pengajuan.html" class="ld-btn-primary">Mulai Ajukan Surat &rarr;</a>
+          <a href="/lacak.html" class="ld-btn-secondary">Coba Lacak Tiket Demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountPublicChrome } from '/assets/js/public-common.js'
+
+      await mountPublicChrome('beranda')
+
+      async function loadLandingSummary() {
+        try {
+          const data = await apiFetch('/api/public/summary')
+          document.getElementById('stat-warga').textContent = Number(data.stats.total_warga_desa).toLocaleString('id-ID')
+          document.getElementById('stat-layanan').textContent = data.stats.layanan_aktif
+          document.getElementById('stat-surat').textContent = data.stats.surat_disetujui
+
+          const desktopGrid = document.getElementById('ld-popular-services-desktop')
+          const mobileList = document.getElementById('ld-popular-services-mobile')
+
+          desktopGrid.innerHTML = data.popular_services
+            .map(
+              (s) => `
+              <article class="ld-service-card">
+                <span class="ld-service-code">${escapeHtml(s.kode)}</span>
+                <h3 class="ld-service-name">${escapeHtml(s.nama)}</h3>
+                <p class="ld-service-desc">${escapeHtml(s.deskripsi)}</p>
+                <p class="ld-service-estimate">Estimasi: ${escapeHtml(s.estimasi)}</p>
+                <div>
+                  <a href="/pengajuan.html?service=${s.id}" class="ld-btn-primary">Ajukan Surat</a>
+                </div>
+              </article>
+            `
+            )
+            .join('')
+
+          mobileList.innerHTML = data.popular_services
+            .map(
+              (s) => `
+              <a href="/pengajuan.html?service=${s.id}" class="ld-mobile-service-row">
+                <span class="ld-mobile-service-title">${escapeHtml(s.nama)}</span>
+                <span class="ld-mobile-service-cta">Ajukan &rarr;</span>
+              </a>
+            `
+            )
+            .join('')
+        } catch (err) {
+          console.error(err)
+        }
+      }
+
+      loadLandingSummary()
+
+      document.getElementById('ld-quick-track-form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        const val = document.getElementById('quick-track-input').value.trim()
+        window.location.href = val ? `/lacak.html?q=${encodeURIComponent(val)}` : '/lacak.html'
+      })
+
+      const modal = document.getElementById('ld-video-modal')
+      const openVideo = () => modal.classList.remove('d-none')
+      const closeVideo = () => modal.classList.add('d-none')
+      document.getElementById('ld-open-video-modal').addEventListener('click', openVideo)
+      document.getElementById('ld-open-video-modal').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          openVideo()
+        }
+      })
+      document.getElementById('ld-close-video-modal').addEventListener('click', closeVideo)
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeVideo()
+      })
+    </script>
+  </body>
+</html>

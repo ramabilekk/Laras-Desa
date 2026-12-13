@@ -1,0 +1,41 @@
+{
+  "name": "larasdesa",
+  "version": "1.0.0",
+  "description": "LarasDesa — Sistem Informasi Pelayanan Administrasi Desa Sukamaju (Bootstrap 6 + AdminLTE + Node.js Express + SQLite)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css-compile": "sass --load-path=node_modules --style=expanded --source-map --embed-sources scss:public/assets/css",
+    "css-prefix": "postcss --config postcss.config.cjs --replace \"public/assets/css/*.css\" \"!public/assets/css/*.min.css\"",
+    "build:css": "npm run css-compile && npm run css-prefix",
+    "watch:css": "sass --watch --load-path=node_modules --style=expanded scss:public/assets/css",
+    "build": "npm run build:css",
+    "seed": "node src/seed.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "admin-lte": "^4.10.5",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^6.0.0-alpha.2",
+    "bootstrap-icons": "^1.13.2",
+    "bootstrap5": "npm:bootstrap@^5.3.8",
+    "chart.js": "^4.6.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "vanilla-calendar-pro": "^3.4.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.109.0"
+  }
+}

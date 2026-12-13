@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manajemen Berita &amp; Pengumuman — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <div class="ld-admin-panel">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+              <div class="d-flex flex-wrap gap-3 flex-grow-1">
+                <div style="width:100%;max-width:320px;">
+                  <label for="search-news" class="ld-label">Cari Berita / Pengumuman</label>
+                  <input id="search-news" type="search" class="ld-control" placeholder="Cari judul atau ringkasan...">
+                </div>
+                <div style="width:100%;max-width:220px;">
+                  <label for="filter-cat" class="ld-label">Kategori</label>
+                  <select id="filter-cat" class="ld-control">
+                    <option value="Semua">Semua Kategori</option>
+                    <option value="Pemerintahan">Pemerintahan</option>
+                    <option value="Kesehatan">Kesehatan</option>
+                    <option value="Kegiatan Warga">Kegiatan Warga</option>
+                    <option value="Pengumuman">Pengumuman</option>
+                    <option value="Pembangunan">Pembangunan</option>
+                  </select>
+                </div>
+              </div>
+              <a href="/admin/berita-form.html" class="ld-btn-primary">+ Tambah Berita</a>
+            </div>
+
+            <div class="ld-admin-table-wrap">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th>Judul Berita &amp; Ringkasan</th>
+                    <th>Kategori</th>
+                    <th>Tanggal</th>
+                    <th>Penempatan</th>
+                    <th>Status</th>
+                    <th style="width:150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="news-tbody">
+                  <tr><td colspan="6" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat berita desa...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, renderStatusBadge } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'berita',
+        title: 'List Berita & Pengumuman Desa',
+        subtitle: 'Kelola slider Carousel Berita utama dan arsip pengumuman portal publik Desa Sukamaju'
+      })
+
+      const searchEl = document.getElementById('search-news')
+      const catEl = document.getElementById('filter-cat')
+
+      async function loadNews() {
+        const qs = new URLSearchParams({ q: searchEl.value.trim(), kategori: catEl.value })
+        const { items } = await apiFetch(`/api/admin/news?${qs.toString()}`)
+        const tbody = document.getElementById('news-tbody')
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color:var(--ld-text-muted);">Belum ada berita ditemukan.</td></tr>`
+          return
+        }
+        tbody.innerHTML = items
+          .map(
+            (n) => `
+            <tr>
+              <td>
+                <div style="font-weight:600;">${escapeHtml(n.judul)}</div>
+                <div style="font-size:0.78rem;color:var(--ld-text-muted);">${escapeHtml(n.ringkasan)}</div>
+              </td>
+              <td>${escapeHtml(n.kategori)}</td>
+              <td>${escapeHtml(n.tanggal)}</td>
+              <td>${n.featured ? `<span class="ld-badge ld-badge--diproses">Carousel Utama</span>` : `<span style="font-size:0.8125rem;color:var(--ld-text-muted);">Arsip</span>`}</td>
+              <td>${renderStatusBadge(n.aktif ? 'Aktif' : 'Nonaktif')}</td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a href="/admin/berita-form.html?id=${n.id}" class="ld-action-pill ld-action-pill--edit">Edit</a>
+                  <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-news" data-id="${n.id}">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join('')
+
+        tbody.querySelectorAll('.btn-del-news').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!window.confirm('Hapus berita/pengumuman ini?')) return
+            await apiFetch(`/api/admin/news/${btn.dataset.id}`, { method: 'DELETE' })
+            loadNews()
+          })
+        })
+      }
+
+      let timer
+      searchEl.addEventListener('input', () => {
+        clearTimeout(timer)
+        timer = setTimeout(loadNews, 200)
+      })
+      catEl.addEventListener('change', loadNews)
+      loadNews()
+    </script>
+  </body>
+</html>

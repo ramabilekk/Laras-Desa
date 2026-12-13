@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List Layanan Administrasi — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 11. Admin - List Layanan -->
+          <div class="ld-admin-panel">
+            <div id="layanan-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+              <div style="width:100%;max-width:340px;">
+                <label for="search-layanan" class="ld-label">Cari Layanan</label>
+                <input id="search-layanan" type="search" class="ld-control" placeholder="Cari nama layanan surat...">
+              </div>
+              <a href="/admin/layanan-form.html" class="ld-btn-primary">+ Tambah Layanan</a>
+            </div>
+
+            <div class="ld-admin-table-wrap">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th>Nama Layanan</th>
+                    <th>Kode</th>
+                    <th>Estimasi</th>
+                    <th>Status</th>
+                    <th style="width:150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="layanan-tbody">
+                  <tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat daftar layanan...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, renderStatusBadge, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'layanan',
+        title: 'List Layanan Administrasi',
+        subtitle: 'Kelola katalog surat desa, status aktif/nonaktif, dan pencarian'
+      })
+
+      const searchEl = document.getElementById('search-layanan')
+
+      async function loadServices() {
+        const q = searchEl.value.trim()
+        const url = q ? `/api/admin/services?q=${encodeURIComponent(q)}` : '/api/admin/services'
+        const { items } = await apiFetch(url)
+        const tbody = document.getElementById('layanan-tbody')
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Tidak ada layanan ditemukan.</td></tr>`
+          return
+        }
+        tbody.innerHTML = items
+          .map(
+            (s) => `
+            <tr>
+              <td>
+                <div style="font-weight:600;">${escapeHtml(s.nama)}</div>
+                <div style="font-size:0.78rem;color:var(--ld-text-muted);">${escapeHtml(s.deskripsi)}</div>
+              </td>
+              <td><span class="ld-action-pill ld-action-pill--edit">${escapeHtml(s.kode)}</span></td>
+              <td style="font-weight:600;">${escapeHtml(s.estimasi)}</td>
+              <td>${renderStatusBadge(s.aktif ? 'Aktif' : 'Nonaktif')}</td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a href="/admin/layanan-form.html?id=${s.id}" class="ld-action-pill ld-action-pill--edit">Edit</a>
+                  <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-srv" data-id="${s.id}" data-nama="${escapeHtml(s.nama)}">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join('')
+
+        tbody.querySelectorAll('.btn-del-srv').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!window.confirm(`Hapus layanan "${btn.dataset.nama}"?`)) return
+            try {
+              await apiFetch(`/api/admin/services/${btn.dataset.id}`, { method: 'DELETE' })
+              loadServices()
+            } catch (err) {
+              showBannerMessage('layanan-msg', err.message, 'error')
+            }
+          })
+        })
+      }
+
+      let timer
+      searchEl.addEventListener('input', () => {
+        clearTimeout(timer)
+        timer = setTimeout(loadServices, 200)
+      })
+      loadServices()
+    </script>
+  </body>
+</html>

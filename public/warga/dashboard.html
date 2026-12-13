@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Portal Warga — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <section class="ld-page-banner">
+        <div class="ld-container d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <div class="ld-breadcrumb"><a href="/index.html">Beranda</a> / Dashboard Portal Warga</div>
+            <h1 class="ld-banner-title mb-1" id="warga-greeting">Selamat Datang, Warga Desa Sukamaju</h1>
+            <p class="ld-banner-subtitle">
+              Pantau seluruh riwayat pengajuan surat berbasis NIK Anda dan unduh dokumen PDF resmi ber-QR Code.
+            </p>
+          </div>
+          <a href="/pengajuan.html" class="ld-btn-cream" style="padding:12px 20px;">
+            <i class="bi bi-plus-circle-fill"></i> Ajukan Surat Baru
+          </a>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <!-- Citizen Profile Strip -->
+          <div class="p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:var(--ld-white);border:1.5px solid var(--ld-border);border-radius:12px;">
+            <div class="d-flex flex-wrap gap-4" style="font-size:0.875rem;">
+              <div><span class="ld-text-muted d-block">NIK Terverifikasi</span><strong id="prof-nik">-</strong></div>
+              <div><span class="ld-text-muted d-block">Wilayah RT/RW</span><strong id="prof-rt">-</strong></div>
+              <div><span class="ld-text-muted d-block">No. WhatsApp</span><strong id="prof-hp">-</strong></div>
+              <div><span class="ld-text-muted d-block">Alamat</span><strong id="prof-alamat">-</strong></div>
+            </div>
+            <button type="button" id="btn-open-profile" class="ld-btn-secondary" style="padding:8px 16px;min-height:40px;font-size:0.875rem;">
+              <i class="bi bi-pencil-square"></i> Ubah Profil &amp; Sandi
+            </button>
+          </div>
+
+          <!-- 4 Personal KPI Cards -->
+          <div class="ld-services-grid-4 mb-4">
+            <div class="ld-kpi-card">
+              <div style="font-family:var(--ld-font-display);font-weight:600;font-size:0.8125rem;color:var(--ld-text-muted);">Total Pengajuan</div>
+              <div id="kpi-total" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.875rem;color:var(--ld-green-dark);">0</div>
+              <div style="font-weight:600;font-size:0.75rem;color:var(--ld-brown-earth);">Tersinkronisasi per NIK</div>
+            </div>
+            <div class="ld-kpi-card">
+              <div style="font-family:var(--ld-font-display);font-weight:600;font-size:0.8125rem;color:var(--ld-text-muted);">Sedang Diproses</div>
+              <div id="kpi-diproses" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.875rem;color:var(--ld-status-proses-text);">0</div>
+              <div style="font-weight:600;font-size:0.75rem;color:var(--ld-brown-earth);">Menunggu verifikasi desa</div>
+            </div>
+            <div class="ld-kpi-card">
+              <div style="font-family:var(--ld-font-display);font-weight:600;font-size:0.8125rem;color:var(--ld-text-muted);">Surat Disetujui</div>
+              <div id="kpi-disetujui" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.875rem;color:var(--ld-green-dark);">0</div>
+              <div style="font-weight:600;font-size:0.75rem;color:var(--ld-brown-earth);">PDF resmi siap diunduh</div>
+            </div>
+            <div class="ld-kpi-card">
+              <div style="font-family:var(--ld-font-display);font-weight:600;font-size:0.8125rem;color:var(--ld-text-muted);">Perlu Perbaikan / Ditolak</div>
+              <div id="kpi-ditolak" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.875rem;color:var(--ld-status-tolak-text);">0</div>
+              <div style="font-weight:600;font-size:0.75rem;color:var(--ld-brown-earth);">Dapat diajukan ulang</div>
+            </div>
+          </div>
+
+          <!-- Submission History Panel -->
+          <div class="p-4" style="background:var(--ld-white);border:1.5px solid var(--ld-border);border-radius:12px;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+              <h2 class="mb-0" style="font-size:1.25rem;font-weight:600;">Riwayat Pengajuan Surat Anda</h2>
+              <select id="warga-status-filter" class="ld-select" style="width:auto;min-width:190px;min-height:40px;">
+                <option value="Semua">Semua Status</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+
+            <div class="ld-table-wrap">
+              <table class="ld-table">
+                <thead>
+                  <tr>
+                    <th>Kode Tiket &amp; Jenis Surat</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Nomor Surat / Catatan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="warga-history-tbody">
+                  <tr><td colspan="5" class="text-center ld-text-muted py-4">Memuat riwayat pengajuan...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Pratinjau Surat A4 + QR Code -->
+    <div id="ld-preview-modal" class="ld-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+      <div class="ld-modal-dialog" style="max-width:780px;">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h3 id="preview-modal-title" class="mb-0" style="font-size:1.25rem;font-weight:700;">Pratinjau Dokumen Surat Resmi</h3>
+          <div class="d-flex gap-2">
+            <a id="preview-download-pdf" href="#" target="_blank" class="ld-btn-primary" style="padding:8px 16px;min-height:38px;font-size:0.875rem;">
+              <i class="bi bi-file-earmark-pdf"></i> Unduh PDF A4
+            </a>
+            <button type="button" id="preview-close" class="ld-btn-secondary" style="padding:8px 14px;min-height:38px;font-size:0.875rem;">Tutup</button>
+          </div>
+        </div>
+        <div id="preview-letter-body" class="p-4" style="background:#ffffff;border:1.5px solid var(--ld-border);border-radius:10px;font-size:0.9rem;"></div>
+      </div>
+    </div>
+
+    <!-- Modal Ubah Profil Warga -->
+    <div id="ld-profile-modal" class="ld-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <div class="ld-modal-dialog" style="max-width:560px;">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h3 id="profile-modal-title" class="mb-0" style="font-size:1.25rem;font-weight:700;">Ubah Profil &amp; Sandi Warga</h3>
+          <button type="button" id="profile-close" class="ld-btn-secondary" style="padding:6px 12px;min-height:36px;">Tutup</button>
+        </div>
+        <div id="profile-msg" class="d-none p-2 mb-3" style="border-radius:8px;font-size:0.875rem;font-weight:600;"></div>
+        <form id="warga-profile-form" class="d-flex flex-column gap-3">
+          <div>
+            <label for="edit-nama" class="ld-field-label">Nama Lengkap *</label>
+            <input id="edit-nama" type="text" class="ld-input" required>
+          </div>
+          <div>
+            <label for="edit-hp" class="ld-field-label">No. HP / WhatsApp *</label>
+            <input id="edit-hp" type="tel" class="ld-input" required>
+          </div>
+          <div>
+            <label for="edit-rt" class="ld-field-label">RT / RW</label>
+            <input id="edit-rt" type="text" class="ld-input">
+          </div>
+          <div>
+            <label for="edit-alamat" class="ld-field-label">Alamat Lengkap</label>
+            <textarea id="edit-alamat" class="ld-textarea"></textarea>
+          </div>
+          <div>
+            <label for="edit-pass" class="ld-field-label">Password Baru (kosongkan jika tidak ingin mengubah)</label>
+            <input id="edit-pass" type="password" minlength="6" class="ld-input" placeholder="Minimal 6 karakter">
+          </div>
+          <div class="d-flex gap-2 pt-2">
+            <button type="submit" class="ld-btn-primary">Simpan Perubahan</button>
+            <button type="button" id="profile-cancel" class="ld-btn-secondary">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, formatTanggalIndo, mountPublicChrome, renderStatusBadge } from '/assets/js/public-common.js'
+
+      const user = await mountPublicChrome('warga')
+      if (!user || user.role !== 'warga') {
+        window.location.href = '/login.html'
+      }
+
+      let allSubmissions = []
+      let currentUser = user
+
+      function fillProfile(u) {
+        currentUser = u
+        document.getElementById('warga-greeting').textContent = `Selamat Datang, ${u.nama}`
+        document.getElementById('prof-nik').textContent = u.nik || '-'
+        document.getElementById('prof-rt').textContent = u.rt_rw || '-'
+        document.getElementById('prof-hp').textContent = u.no_hp || '-'
+        document.getElementById('prof-alamat').textContent = u.alamat || '-'
+        document.getElementById('edit-nama').value = u.nama || ''
+        document.getElementById('edit-hp').value = u.no_hp || ''
+        document.getElementById('edit-rt').value = u.rt_rw || ''
+        document.getElementById('edit-alamat').value = u.alamat || ''
+      }
+
+      function renderTable(filter = 'Semua') {
+        const list = filter === 'Semua' ? allSubmissions : allSubmissions.filter((s) => s.status === filter)
+        const tbody = document.getElementById('warga-history-tbody')
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center ld-text-muted py-4">Belum ada pengajuan surat pada status ini.</td></tr>`
+          return
+        }
+        tbody.innerHTML = list
+          .map(
+            (s) => `
+            <tr>
+              <td>
+                <div style="font-size:0.75rem;font-weight:600;color:var(--ld-brown-earth);">${escapeHtml(s.kode_tiket)}</div>
+                <div style="font-weight:600;color:var(--ld-green-dark);">${escapeHtml(s.jenis_surat_nama)}</div>
+              </td>
+              <td>${escapeHtml(s.tanggal_pengajuan)}</td>
+              <td>${renderStatusBadge(s.status)}</td>
+              <td>
+                ${s.nomor_surat ? `<div style="font-weight:600;color:var(--ld-green-dark);">${escapeHtml(s.nomor_surat)}</div>` : ''}
+                ${s.catatan_admin ? `<div style="font-size:0.8125rem;color:${s.status === 'Ditolak' ? 'var(--ld-status-tolak-text)' : 'var(--ld-text-muted)'};">${escapeHtml(s.catatan_admin)}</div>` : '<span class="ld-text-muted">-</span>'}
+              </td>
+              <td>
+                <div class="d-flex flex-wrap gap-2">
+                  ${
+                    s.status === 'Disetujui'
+                      ? `<button type="button" class="btn-preview-letter" data-id="${s.id}" style="background:var(--ld-green-soft);color:var(--ld-green-dark);border:0;border-radius:6px;padding:5px 10px;font-family:var(--ld-font-display);font-weight:600;font-size:0.75rem;cursor:pointer;">Pratinjau &amp; QR</button>
+                         <a href="/api/submissions/${s.id}/pdf" target="_blank" style="background:var(--ld-green-dark);color:#fff;border-radius:6px;padding:5px 10px;font-family:var(--ld-font-display);font-weight:600;font-size:0.75rem;text-decoration:none;">Unduh PDF</a>`
+                      : s.status === 'Ditolak'
+                        ? `<a href="/pengajuan.html?service=${s.service_id}" style="background:var(--ld-brown-earth);color:var(--ld-cream-bg);border-radius:6px;padding:5px 10px;font-family:var(--ld-font-display);font-weight:600;font-size:0.75rem;text-decoration:none;">Ajukan Ulang</a>`
+                        : `<a href="/lacak.html?q=${encodeURIComponent(s.kode_tiket)}" style="background:var(--ld-cream-bg);color:var(--ld-green-dark);border:1px solid var(--ld-border);border-radius:6px;padding:5px 10px;font-family:var(--ld-font-display);font-weight:600;font-size:0.75rem;text-decoration:none;">Detail Status</a>`
+                  }
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join('')
+
+        tbody.querySelectorAll('.btn-preview-letter').forEach((btn) => {
+          btn.addEventListener('click', () => openPreview(Number(btn.dataset.id)))
+        })
+      }
+
+      const previewModal = document.getElementById('ld-preview-modal')
+      async function openPreview(id) {
+        previewModal.classList.remove('d-none')
+        document.getElementById('preview-download-pdf').href = `/api/submissions/${id}/pdf`
+        document.getElementById('preview-letter-body').innerHTML = `<p class="ld-text-muted">Menyiapkan pratinjau surat &amp; QR Code...</p>`
+        try {
+          const data = await apiFetch(`/api/submissions/${id}/preview`)
+          const sub = data.submission
+          document.getElementById('preview-letter-body').innerHTML = `
+            <div class="text-center pb-3 mb-3" style="border-bottom:3px double var(--ld-green-dark);">
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:0.95rem;color:var(--ld-green-dark);">PEMERINTAH KABUPATEN BANDUNG &bull; KECAMATAN BOJONG</div>
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:1.25rem;color:var(--ld-green-dark);">PEMERINTAH DESA SUKAMAJU</div>
+              <div style="font-size:0.78rem;color:var(--ld-text-muted);">${escapeHtml(data.settings.alamat)}</div>
+            </div>
+            <div class="text-center mb-3">
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:1.1rem;text-decoration:underline;color:var(--ld-text-dark);">${escapeHtml(sub.jenis_surat_nama.toUpperCase())}</div>
+              <div style="font-weight:600;color:var(--ld-green-dark);">Nomor: ${escapeHtml(sub.nomor_surat || '-')}</div>
+            </div>
+            <p style="line-height:1.7;">${escapeHtml(data.body_text)}</p>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 pt-3" style="border-top:1px solid var(--ld-border);">
+              <div class="d-flex align-items-center gap-3 p-2" style="background:var(--ld-cream-bg);border:1px solid var(--ld-border);border-radius:8px;">
+                <img src="${data.qr_data_url}" alt="QR Code Verifikasi Surat" width="90" height="90">
+                <div style="font-size:0.78rem;">
+                  <strong style="color:var(--ld-green-dark);">QR VERIFIKASI RESMI</strong><br>
+                  Tiket: ${escapeHtml(sub.kode_tiket)}<br>
+                  <a href="${escapeHtml(data.verify_url)}" target="_blank">Buka Halaman Verifikasi</a>
+                </div>
+              </div>
+              <div class="text-center" style="min-width:200px;">
+                <div>Desa Sukamaju, ${escapeHtml(formatTanggalIndo(sub.approved_at || sub.tanggal_pengajuan))}</div>
+                <div style="font-weight:700;">${escapeHtml(data.settings.jabatan_kades || 'Kepala Desa Sukamaju')}</div>
+                <div class="my-3" style="font-family:var(--ld-font-accent);font-size:1.5rem;color:var(--ld-green-dark);">Ditandatangani Digital</div>
+                <div style="font-weight:700;text-decoration:underline;">${escapeHtml(data.settings.nama_kades || 'H. Dedi Kurniawan, S.Sos.')}</div>
+              </div>
+            </div>
+          `
+        } catch (err) {
+          document.getElementById('preview-letter-body').innerHTML = `<p style="color:var(--ld-status-tolak-text);">${escapeHtml(err.message)}</p>`
+        }
+      }
+
+      document.getElementById('preview-close').addEventListener('click', () => previewModal.classList.add('d-none'))
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) previewModal.classList.add('d-none')
+      })
+
+      const profileModal = document.getElementById('ld-profile-modal')
+      document.getElementById('btn-open-profile').addEventListener('click', () => profileModal.classList.remove('d-none'))
+      const closeProfile = () => profileModal.classList.add('d-none')
+      document.getElementById('profile-close').addEventListener('click', closeProfile)
+      document.getElementById('profile-cancel').addEventListener('click', closeProfile)
+
+      document.getElementById('warga-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const msg = document.getElementById('profile-msg')
+        msg.classList.add('d-none')
+        try {
+          const res = await apiFetch('/api/warga/profile', {
+            method: 'PUT',
+            body: {
+              nama: document.getElementById('edit-nama').value.trim(),
+              no_hp: document.getElementById('edit-hp').value.trim(),
+              rt_rw: document.getElementById('edit-rt').value.trim(),
+              alamat: document.getElementById('edit-alamat').value.trim(),
+              new_password: document.getElementById('edit-pass').value
+            }
+          })
+          fillProfile(res.user)
+          document.getElementById('edit-pass').value = ''
+          msg.style.background = 'var(--ld-status-setuju-bg)'
+          msg.style.color = 'var(--ld-status-setuju-text)'
+          msg.textContent = res.message
+          msg.classList.remove('d-none')
+        } catch (err) {
+          msg.style.background = 'var(--ld-status-tolak-bg)'
+          msg.style.color = 'var(--ld-status-tolak-text)'
+          msg.textContent = err.message
+          msg.classList.remove('d-none')
+        }
+      })
+
+      document.getElementById('warga-status-filter').addEventListener('change', (e) => renderTable(e.target.value))
+
+      const dash = await apiFetch('/api/warga/dashboard')
+      fillProfile(dash.user)
+      document.getElementById('kpi-total').textContent = dash.stats.total
+      document.getElementById('kpi-diproses').textContent = dash.stats.diproses
+      document.getElementById('kpi-disetujui').textContent = dash.stats.disetujui
+      document.getElementById('kpi-ditolak').textContent = dash.stats.ditolak
+      allSubmissions = dash.submissions
+      renderTable('Semua')
+    </script>
+  </body>
+</html>

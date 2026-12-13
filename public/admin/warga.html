@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List Data Warga — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 07. Admin - List Data Warga -->
+          <div class="ld-admin-panel">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+              <div class="d-flex flex-wrap gap-3 flex-grow-1">
+                <div style="width:100%;max-width:320px;">
+                  <label for="search-warga" class="ld-label">Pencarian Warga</label>
+                  <input id="search-warga" type="search" class="ld-control" placeholder="Cari NIK, nama, atau alamat...">
+                </div>
+                <div style="width:100%;max-width:240px;">
+                  <label for="filter-rt" class="ld-label">Filter Wilayah</label>
+                  <select id="filter-rt" class="ld-control">
+                    <option value="Semua">Semua RT / RW</option>
+                  </select>
+                </div>
+              </div>
+              <a href="/admin/warga-form.html" class="ld-btn-primary">+ Tambah Warga</a>
+            </div>
+
+            <div class="ld-admin-table-wrap mb-3">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th>NIK</th>
+                    <th>Nama Lengkap</th>
+                    <th>Alamat &amp; RT/RW</th>
+                    <th>No. HP</th>
+                    <th style="width:150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="warga-tbody">
+                  <tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat data warga...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-1">
+              <div id="pagination-info" style="font-weight:600;font-size:0.875rem;color:var(--ld-text-muted);">
+                Menampilkan 0 warga
+              </div>
+              <div id="pagination-controls" class="d-flex align-items-center gap-1"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'warga',
+        title: 'List Data Warga',
+        subtitle: 'Pencarian NIK/nama, filter RT/RW, aksi Edit/Hapus, dan pagination'
+      })
+
+      let currentPage = 1
+      const limit = 5
+      let rtInitialized = false
+
+      const searchEl = document.getElementById('search-warga')
+      const rtEl = document.getElementById('filter-rt')
+
+      async function loadResidents(page = 1) {
+        currentPage = page
+        const qs = new URLSearchParams({
+          page: String(page),
+          limit: String(limit),
+          q: searchEl.value.trim(),
+          rt_rw: rtEl.value
+        })
+        const res = await apiFetch(`/api/admin/residents?${qs.toString()}`)
+
+        if (!rtInitialized) {
+          rtInitialized = true
+          rtEl.innerHTML = `<option value="Semua">Semua RT / RW</option>` +
+            res.rt_options.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('')
+        }
+
+        const tbody = document.getElementById('warga-tbody')
+        if (!res.items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Tidak ada data warga yang cocok.</td></tr>`
+        } else {
+          tbody.innerHTML = res.items
+            .map(
+              (r) => `
+              <tr>
+                <td>${escapeHtml(r.nik)}</td>
+                <td style="font-weight:600;">${escapeHtml(r.nama)}</td>
+                <td>${escapeHtml(r.alamat)}</td>
+                <td>${escapeHtml(r.no_hp || '-')}</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a href="/admin/warga-form.html?id=${r.id}" class="ld-action-pill ld-action-pill--edit">Edit</a>
+                    <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-warga" data-id="${r.id}" data-nama="${escapeHtml(r.nama)}">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            `
+            )
+            .join('')
+
+          tbody.querySelectorAll('.btn-del-warga').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!window.confirm(`Hapus data warga "${btn.dataset.nama}"?`)) return
+              await apiFetch(`/api/admin/residents/${btn.dataset.id}`, { method: 'DELETE' })
+              loadResidents(currentPage)
+            })
+          })
+        }
+
+        const p = res.pagination
+        const start = p.total === 0 ? 0 : (p.page - 1) * p.limit + 1
+        const end = Math.min(p.page * p.limit, p.total)
+        document.getElementById('pagination-info').textContent = `Menampilkan ${start}–${end} dari ${p.total} warga`
+
+        const controls = document.getElementById('pagination-controls')
+        let html = `<button type="button" class="ld-pagination-link" data-page="${p.page - 1}" ${p.page <= 1 ? 'disabled' : ''}>&larr; Sebelumnya</button>`
+        for (let i = 1; i <= p.total_pages; i++) {
+          html += `<button type="button" class="ld-pagination-link ${i === p.page ? 'active' : ''}" data-page="${i}">${i === p.page ? `[ ${i} ]` : i}</button>`
+        }
+        html += `<button type="button" class="ld-pagination-link" data-page="${p.page + 1}" ${p.page >= p.total_pages ? 'disabled' : ''}>Berikutnya &rarr;</button>`
+        controls.innerHTML = html
+        controls.querySelectorAll('button[data-page]').forEach((b) => {
+          b.addEventListener('click', () => loadResidents(Number(b.dataset.page)))
+        })
+      }
+
+      let timer
+      searchEl.addEventListener('input', () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => loadResidents(1), 200)
+      })
+      rtEl.addEventListener('change', () => loadResidents(1))
+
+      loadResidents(1)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Runtime SQLite database & user uploads (auto-created & seeded on server start)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+uploads/
+
+# Source maps & logs
+public/assets/css/*.css.map
+*.log
+npm-debug.log*
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

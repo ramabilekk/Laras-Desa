@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Akun Warga — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <section class="ld-page-banner">
+        <div class="ld-container">
+          <div class="ld-breadcrumb"><a href="/index.html">Beranda</a> / <a href="/login.html">Login</a> / Daftar Akun Warga</div>
+          <h1 class="ld-banner-title">Registrasi Akun Warga Desa Sukamaju</h1>
+          <p class="ld-banner-subtitle">
+            Daftarkan NIK Anda agar riwayat surat tersinkronisasi otomatis dan dapat mengunduh PDF surat resmi ber-QR Code.
+          </p>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <div id="register-success" class="ld-form-card d-none">
+            <span class="ld-badge ld-badge--diproses mb-3">Status: Menunggu Verifikasi Perangkat Desa</span>
+            <h2 style="font-size:1.5rem;font-weight:700;">Pendaftaran Akun Berhasil Dikirim!</h2>
+            <p id="register-success-msg" class="ld-text-muted mb-4"></p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="/login.html" class="ld-btn-primary">Kembali ke Halaman Login</a>
+              <a href="/index.html" class="ld-btn-secondary">Kembali ke Beranda</a>
+            </div>
+          </div>
+
+          <form id="ld-register-form" class="ld-form-card">
+            <div id="register-error" class="d-none p-3 mb-3" style="background:var(--ld-status-tolak-bg);color:var(--ld-status-tolak-text);border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <div class="row g-3">
+              <div class="col-12 md:col-6">
+                <label for="reg-nik" class="ld-field-label">NIK (16 Digit) *</label>
+                <input id="reg-nik" name="nik" type="text" maxlength="16" inputmode="numeric" class="ld-input" placeholder="320412..." required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="reg-nama" class="ld-field-label">Nama Lengkap Sesuai KTP *</label>
+                <input id="reg-nama" name="nama" type="text" class="ld-input" placeholder="Nama lengkap Anda" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="reg-hp" class="ld-field-label">No. HP / WhatsApp Aktif *</label>
+                <input id="reg-hp" name="no_hp" type="tel" class="ld-input" placeholder="0812-xxxx-xxxx" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="reg-rt" class="ld-field-label">RT / RW *</label>
+                <select id="reg-rt" name="rt_rw" class="ld-select">
+                  <option value="RT 01 / RW 01 (Dusun I)">RT 01 / RW 01 (Dusun I)</option>
+                  <option value="RT 02 / RW 01 (Dusun I)">RT 02 / RW 01 (Dusun I)</option>
+                  <option value="RT 02 / RW 01 (Dusun II)">RT 02 / RW 01 (Dusun II)</option>
+                  <option value="RT 02 / RW 02 (Dusun II)">RT 02 / RW 02 (Dusun II)</option>
+                  <option value="RT 01 / RW 02 (Dusun III)">RT 01 / RW 02 (Dusun III)</option>
+                  <option value="RT 03 / RW 02 (Dusun III)">RT 03 / RW 02 (Dusun III)</option>
+                  <option value="RT 01 / RW 03 (Dusun IV)">RT 01 / RW 03 (Dusun IV)</option>
+                  <option value="RT 02 / RW 03 (Dusun IV)">RT 02 / RW 03 (Dusun IV)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="reg-alamat" class="ld-field-label">Alamat Lengkap *</label>
+                <textarea id="reg-alamat" name="alamat" class="ld-textarea" placeholder="Dusun, Jalan/Gang, Nomor Rumah, Desa Sukamaju" required></textarea>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="reg-pass" class="ld-field-label">Password (min. 6 karakter) *</label>
+                <input id="reg-pass" name="password" type="password" minlength="6" class="ld-input" required>
+              </div>
+              <div class="col-12 md:col-6">
+                <label for="reg-pass2" class="ld-field-label">Konfirmasi Password *</label>
+                <input id="reg-pass2" type="password" minlength="6" class="ld-input" required>
+              </div>
+              <div class="col-12">
+                <label for="reg-ktp" class="ld-field-label">Foto / Scan KTP untuk Verifikasi (JPG/PNG/PDF, maks. 2 MB)</label>
+                <input id="reg-ktp" name="ktp" type="file" accept=".jpg,.jpeg,.png,.pdf" class="ld-input" style="padding:8px 12px;">
+              </div>
+            </div>
+
+            <div class="ld-info-box my-4">
+              Setelah mendaftar, Perangkat Desa akan mencocokkan NIK Anda dengan Data Kependudukan Desa Sukamaju sebelum mengaktifkan akun.
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <button type="submit" id="btn-register" class="ld-btn-primary">Daftar Akun Warga &rarr;</button>
+              <a href="/login.html" class="ld-btn-secondary">Sudah Punya Akun? Login</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, mountPublicChrome } from '/assets/js/public-common.js'
+
+      await mountPublicChrome('login')
+
+      const form = document.getElementById('ld-register-form')
+      const errEl = document.getElementById('register-error')
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        errEl.classList.add('d-none')
+
+        const p1 = document.getElementById('reg-pass').value
+        const p2 = document.getElementById('reg-pass2').value
+        if (p1 !== p2) {
+          errEl.textContent = 'Konfirmasi password tidak cocok.'
+          errEl.classList.remove('d-none')
+          return
+        }
+
+        const btn = document.getElementById('btn-register')
+        btn.disabled = true
+        btn.textContent = 'Mendaftarkan akun...'
+
+        try {
+          const fd = new FormData(form)
+          const res = await apiFetch('/api/auth/register', { method: 'POST', body: fd })
+          document.getElementById('register-success-msg').textContent =
+            res.message +
+            (res.nik_matched_resident
+              ? ' (NIK Anda terdeteksi cocok dengan Data Kependudukan Desa Sukamaju sehingga verifikasi lebih cepat.)'
+              : ' (Perangkat desa akan memeriksa foto KTP Anda secara manual.)')
+          form.classList.add('d-none')
+          document.getElementById('register-success').classList.remove('d-none')
+        } catch (err) {
+          errEl.textContent = err.message
+          errEl.classList.remove('d-none')
+          btn.disabled = false
+          btn.innerHTML = 'Daftar Akun Warga &rarr;'
+        }
+      })
+    </script>
+  </body>
+</html>

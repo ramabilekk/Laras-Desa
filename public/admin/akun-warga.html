@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verifikasi Akun Warga — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <div class="ld-admin-panel">
+            <div id="user-verify-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+              <div style="width:100%;max-width:280px;">
+                <label for="filter-user-status" class="ld-label">Filter Status Akun</label>
+                <select id="filter-user-status" class="ld-control">
+                  <option value="Semua">Semua Status</option>
+                  <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Ditolak">Ditolak</option>
+                </select>
+              </div>
+              <div style="font-size:0.875rem;color:var(--ld-text-muted);">
+                Sistem mencocokkan NIK pendaftar secara otomatis dengan tabel <strong>Data Warga</strong>.
+              </div>
+            </div>
+
+            <div class="ld-admin-table-wrap">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th>NIK &amp; Nama Warga</th>
+                    <th>Kontak &amp; Wilayah</th>
+                    <th>Kecocokan Kependudukan</th>
+                    <th>Status Akun</th>
+                    <th>Aksi Verifikasi</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody">
+                  <tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat daftar akun warga...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, renderStatusBadge, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'akun-warga',
+        title: 'Verifikasi Akun Warga',
+        subtitle: 'Setujui atau tolak pendaftaran akun Portal Warga berdasarkan kecocokan NIK dan KTP'
+      })
+
+      const statusEl = document.getElementById('filter-user-status')
+
+      async function loadUsers() {
+        const qs = new URLSearchParams({ status: statusEl.value })
+        const { items } = await apiFetch(`/api/admin/users?${qs.toString()}`)
+        const tbody = document.getElementById('users-tbody')
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color:var(--ld-text-muted);">Tidak ada akun warga pada filter ini.</td></tr>`
+          return
+        }
+        tbody.innerHTML = items
+          .map(
+            (u) => `
+            <tr>
+              <td>
+                <div style="font-weight:600;">${escapeHtml(u.nama)}</div>
+                <div style="font-size:0.78rem;color:var(--ld-text-muted);">NIK: ${escapeHtml(u.nik)}</div>
+                ${u.ktp_file ? `<a href="${escapeHtml(u.ktp_file)}" target="_blank" style="font-size:0.75rem;color:var(--ld-green-primary);font-weight:600;"><i class="bi bi-card-image"></i> Lihat Foto KTP</a>` : ''}
+              </td>
+              <td>
+                <div>${escapeHtml(u.no_hp || '-')}</div>
+                <div style="font-size:0.78rem;color:var(--ld-text-muted);">${escapeHtml(u.rt_rw || '-')}</div>
+              </td>
+              <td>
+                ${
+                  u.nik_cocok_penduduk
+                    ? `<span class="ld-badge ld-badge--disetujui"><i class="bi bi-check-circle-fill"></i> NIK Cocok Data Warga</span>`
+                    : `<span class="ld-badge ld-badge--diproses"><i class="bi bi-exclamation-circle-fill"></i> NIK Belum Terdaftar</span>`
+                }
+              </td>
+              <td>
+                ${renderStatusBadge(u.status_akun)}
+                ${u.alasan_tolak ? `<div style="font-size:0.75rem;color:var(--ld-status-tolak-text);margin-top:4px;">${escapeHtml(u.alasan_tolak)}</div>` : ''}
+              </td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  ${
+                    u.status_akun !== 'Aktif'
+                      ? `<button type="button" class="ld-action-pill ld-action-pill--edit btn-approve" data-id="${u.id}">Setujui Aktif</button>`
+                      : ''
+                  }
+                  ${
+                    u.status_akun !== 'Ditolak'
+                      ? `<button type="button" class="ld-action-pill ld-action-pill--delete btn-reject" data-id="${u.id}">Tolak</button>`
+                      : ''
+                  }
+                  <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-user" data-id="${u.id}" title="Hapus akun"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join('')
+
+        tbody.querySelectorAll('.btn-approve').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const res = await apiFetch(`/api/admin/users/${btn.dataset.id}/verify`, {
+              method: 'PUT',
+              body: { status_akun: 'Aktif' }
+            })
+            showBannerMessage('user-verify-msg', res.message, 'success')
+            loadUsers()
+          })
+        })
+
+        tbody.querySelectorAll('.btn-reject').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const alasan = window.prompt('Masukkan alasan penolakan pendaftaran akun warga:')
+            if (!alasan || !alasan.trim()) return
+            const res = await apiFetch(`/api/admin/users/${btn.dataset.id}/verify`, {
+              method: 'PUT',
+              body: { status_akun: 'Ditolak', alasan_tolak: alasan.trim() }
+            })
+            showBannerMessage('user-verify-msg', res.message, 'success')
+            loadUsers()
+          })
+        })
+
+        tbody.querySelectorAll('.btn-del-user').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!window.confirm('Hapus akun warga ini secara permanen?')) return
+            await apiFetch(`/api/admin/users/${btn.dataset.id}`, { method: 'DELETE' })
+            loadUsers()
+          })
+        })
+      }
+
+      statusEl.addEventListener('change', loadUsers)
+      loadUsers()
+    </script>
+  </body>
+</html>

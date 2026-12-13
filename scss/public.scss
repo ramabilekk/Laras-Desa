@@ -1,0 +1,1152 @@
+// =============================================================================
+// LarasDesa — Desa Sukamaju Public & Warga Design System
+// Powered by Bootstrap 6.0.0-alpha.2 (Sass @use, CSS @layer, Token Maps)
+// Matches Figma file 0e6NmXxJmpgFjlsnpQp5kS & DESIGN.md
+// =============================================================================
+
+@use "bootstrap/scss/bootstrap" with (
+  $colors: (
+    "forest": oklch(42% 0.12 145),
+    "leaf": oklch(51% 0.13 145),
+    "earth": oklch(49% 0.06 42)
+  ),
+  $theme-bgs: (
+    "body": #fff8e1,
+    "1": #ffffff,
+    "2": #f7f0d4,
+    "3": #e8f5e9,
+    "4": #d7e2d0
+  ),
+  $theme-fgs: (
+    "body": #1e2a1e,
+    "1": #1e2a1e,
+    "2": #526152,
+    "3": #526152,
+    "4": #795548
+  ),
+  $theme-borders: (
+    "body": #d7e2d0,
+    "subtle": #d7e2d0,
+    "muted": #a5d6a7,
+    "emphasized": #2e7d32
+  ),
+  $theme-colors: (
+    "primary": (
+      "base": #1b5e20,
+      "fg": #1b5e20,
+      "fg-emphasis": #144818,
+      "bg": #1b5e20,
+      "bg-subtle": #e8f5e9,
+      "bg-muted": #d4edda,
+      "border": #2e7d32,
+      "focus-ring": color-mix(in oklch, #2e7d32 40%, transparent),
+      "contrast": #ffffff
+    ),
+    "secondary": (
+      "base": #2e7d32,
+      "fg": #1b5e20,
+      "fg-emphasis": #1b5e20,
+      "bg": #2e7d32,
+      "bg-subtle": #e8f5e9,
+      "bg-muted": #a5d6a7,
+      "border": #2e7d32,
+      "focus-ring": color-mix(in oklch, #2e7d32 35%, transparent),
+      "contrast": #fff8e1
+    ),
+    "earth": (
+      "base": #795548,
+      "fg": #795548,
+      "fg-emphasis": #5d4037,
+      "bg": #795548,
+      "bg-subtle": #f7f0d4,
+      "bg-muted": #ede2c0,
+      "border": #795548,
+      "focus-ring": color-mix(in oklch, #795548 40%, transparent),
+      "contrast": #fff8e1
+    ),
+    "success": (
+      "base": #1b5e20,
+      "fg": #1b5e20,
+      "fg-emphasis": #144818,
+      "bg": #1b5e20,
+      "bg-subtle": #d4edda,
+      "bg-muted": #c3e6cb,
+      "border": #a5d6a7,
+      "focus-ring": color-mix(in oklch, #1b5e20 40%, transparent),
+      "contrast": #ffffff
+    ),
+    "warning": (
+      "base": #856404,
+      "fg": #856404,
+      "fg-emphasis": #664d03,
+      "bg": #856404,
+      "bg-subtle": #fff3cd,
+      "bg-muted": #ffe69c,
+      "border": #e6cf8b,
+      "focus-ring": color-mix(in oklch, #856404 35%, transparent),
+      "contrast": #ffffff
+    ),
+    "danger": (
+      "base": #842029,
+      "fg": #842029,
+      "fg-emphasis": #6a1a21,
+      "bg": #842029,
+      "bg-subtle": #f8d7da,
+      "bg-muted": #f1aeb5,
+      "border": #e3a7ae,
+      "focus-ring": color-mix(in oklch, #842029 35%, transparent),
+      "contrast": #ffffff
+    )
+  ),
+  $root-tokens: (
+    --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    --body-font-size: 1rem,
+    --body-line-height: 1.55,
+    --heading-color: #1b5e20,
+    --border-color: #d7e2d0,
+    --link-color: #2e7d32,
+    --link-hover-color: #1b5e20,
+    --link-decoration: none,
+    --btn-input-border-radius: 8px,
+    --btn-input-min-height: 2.75rem
+  )
+);
+
+// -----------------------------------------------------------------------------
+// LarasDesa Semantic Tokens & Custom Layer (sits above BS6 components, below utilities)
+// -----------------------------------------------------------------------------
+:root {
+  --ld-green-dark: #1b5e20;
+  --ld-green-dark-hover: #144818;
+  --ld-green-primary: #2e7d32;
+  --ld-green-accent: #a5d6a7;
+  --ld-green-soft: #e8f5e9;
+  --ld-cream-bg: #fff8e1;
+  --ld-cream-panel: #f7f0d4;
+  --ld-brown-earth: #795548;
+  --ld-white: #ffffff;
+  --ld-border: #d7e2d0;
+  --ld-text-dark: #1e2a1e;
+  --ld-text-muted: #526152;
+  --ld-status-proses-bg: #fff3cd;
+  --ld-status-proses-text: #856404;
+  --ld-status-setuju-bg: #d4edda;
+  --ld-status-setuju-text: #1b5e20;
+  --ld-status-tolak-bg: #f8d7da;
+  --ld-status-tolak-text: #842029;
+  --ld-font-display: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ld-font-body: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ld-font-accent: "Caveat", cursive;
+}
+
+@layer custom {
+  html,
+  body {
+    background-color: var(--ld-cream-bg);
+    color: var(--ld-text-dark);
+    font-family: var(--ld-font-body);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: var(--ld-font-display);
+    color: var(--ld-green-dark);
+    line-height: 1.3;
+  }
+
+  .ld-handwritten {
+    font-family: var(--ld-font-accent);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.25;
+    color: var(--ld-brown-earth);
+  }
+
+  .ld-handwritten--light {
+    color: var(--ld-green-accent);
+  }
+
+  .ld-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 18px;
+
+    @media (min-width: 992px) {
+      padding-inline: 0;
+    }
+  }
+
+  // --- Buttons aligned to Figma UI / Button Primary & Secondary ---
+  .ld-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 12px 22px;
+    min-height: 47px;
+    border-radius: 8px;
+    border: 0;
+    background-color: var(--ld-green-dark);
+    color: var(--ld-white);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 120ms ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ld-green-dark-hover);
+      color: var(--ld-white);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  }
+
+  .ld-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 11px 20px;
+    min-height: 47px;
+    border-radius: 8px;
+    border: 2px solid var(--ld-green-primary);
+    background-color: var(--ld-white);
+    color: var(--ld-green-dark);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ld-green-soft);
+      border-color: var(--ld-green-dark);
+      color: var(--ld-green-dark);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  .ld-btn-cream {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 0;
+    background-color: var(--ld-cream-bg);
+    color: var(--ld-green-dark);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ld-cream-panel);
+      color: var(--ld-green-dark);
+    }
+  }
+
+  .ld-btn-earth {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 0;
+    background-color: var(--ld-brown-earth);
+    color: var(--ld-cream-bg);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #634338;
+      color: var(--ld-cream-bg);
+    }
+  }
+
+  // --- Public Navbar (Figma Nav / Public Navbar 76px) ---
+  .ld-navbar {
+    background-color: var(--ld-green-dark);
+    border-bottom: 3px solid var(--ld-green-accent);
+    min-height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+  }
+
+  .ld-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 73px;
+    padding-block: 12px;
+  }
+
+  .ld-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+
+    img {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+  }
+
+  .ld-brand-title {
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ld-cream-bg);
+    line-height: 1.25;
+  }
+
+  .ld-brand-sub {
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--ld-green-accent);
+    line-height: 1.2;
+  }
+
+  .ld-nav-links {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @media (min-width: 992px) {
+      display: flex;
+    }
+
+    a {
+      font-family: var(--ld-font-display);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-cream-bg);
+      text-decoration: none;
+      padding-block: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 150ms ease, color 150ms ease;
+
+      &:hover,
+      &.active {
+        color: var(--ld-white);
+        border-bottom-color: var(--ld-green-accent);
+      }
+    }
+  }
+
+  .ld-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--ld-green-accent) 45%, transparent);
+    border-radius: 8px;
+    color: var(--ld-green-accent);
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 6px 12px;
+    cursor: pointer;
+
+    @media (min-width: 992px) {
+      display: none;
+    }
+  }
+
+  .ld-mobile-drawer {
+    background-color: var(--ld-green-dark);
+    border-top: 1px solid color-mix(in srgb, var(--ld-green-accent) 30%, transparent);
+    padding: 16px 18px 20px;
+
+    a {
+      display: block;
+      font-family: var(--ld-font-display);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-cream-bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+
+      &:hover,
+      &.active {
+        background-color: var(--ld-green-primary);
+        color: var(--ld-white);
+      }
+    }
+  }
+
+  // --- Sub-Page Hero Banner (#2E7D32) ---
+  .ld-page-banner {
+    background-color: var(--ld-green-primary);
+    padding-block: 34px;
+  }
+
+  .ld-breadcrumb {
+    font-family: var(--ld-font-body);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--ld-green-accent);
+    margin-bottom: 8px;
+
+    a {
+      color: var(--ld-green-accent);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .ld-banner-title {
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    color: var(--ld-cream-bg);
+    margin-bottom: 8px;
+  }
+
+  .ld-banner-subtitle {
+    font-family: var(--ld-font-body);
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--ld-green-soft);
+    margin-bottom: 0;
+  }
+
+  // --- Landing Hero Section ---
+  .ld-hero {
+    background-color: var(--ld-cream-bg);
+    padding-block: 32px 44px;
+
+    @media (min-width: 992px) {
+      padding-block: 56px;
+    }
+  }
+
+  .ld-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+
+    @media (min-width: 992px) {
+      grid-template-columns: minmax(0, 640px) minmax(0, 550px);
+      justify-content: space-between;
+      gap: 48px;
+    }
+  }
+
+  .ld-hero-title {
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.625rem);
+    color: var(--ld-green-dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .ld-hero-desc {
+    font-size: 1rem;
+    color: var(--ld-text-muted);
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+
+  .ld-hero-visual {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-green-accent);
+    border-radius: 16px;
+    padding: 14px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+  }
+
+  // --- Sections ---
+  .ld-section {
+    padding-block: 44px;
+
+    @media (min-width: 992px) {
+      padding-block: 52px;
+    }
+  }
+
+  .ld-section--white {
+    background-color: var(--ld-white);
+  }
+
+  .ld-section--cream-panel {
+    background-color: var(--ld-cream-panel);
+  }
+
+  .ld-section-title {
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    color: var(--ld-green-dark);
+    margin-bottom: 24px;
+  }
+
+  // --- Service Cards (4-col Landing & 3-col Catalog) ---
+  .ld-services-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .ld-services-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1100px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+  }
+
+  .ld-service-card {
+    background-color: var(--ld-white);
+    border: 1.5px solid var(--ld-border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    transition: border-color 150ms ease;
+
+    &:hover {
+      border-color: var(--ld-green-primary);
+    }
+  }
+
+  .ld-service-code {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--ld-green-soft);
+    color: var(--ld-green-dark);
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .ld-service-name {
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--ld-green-dark);
+    margin: 0;
+  }
+
+  .ld-service-desc {
+    font-size: 0.9375rem;
+    color: var(--ld-text-muted);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .ld-service-estimate {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--ld-brown-earth);
+    margin: 0;
+  }
+
+  .ld-service-req-title {
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--ld-green-dark);
+    margin: 0;
+  }
+
+  .ld-service-req-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ld-text-dark);
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+
+  // Mobile compact service rows (matching Figma 01b Mobile 390px)
+  .ld-mobile-service-row {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+
+    .ld-mobile-service-title {
+      font-family: var(--ld-font-display);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-green-dark);
+    }
+
+    .ld-mobile-service-cta {
+      font-family: var(--ld-font-display);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--ld-green-primary);
+    }
+  }
+
+  // --- Multimedia Section ---
+  .ld-multimedia-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+
+    @media (min-width: 992px) {
+      grid-template-columns: minmax(0, 580px) minmax(0, 600px);
+      justify-content: space-between;
+      gap: 40px;
+    }
+  }
+
+  .ld-video-box {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--ld-border);
+    cursor: pointer;
+    background-color: var(--ld-green-dark);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .ld-callout {
+    background-color: var(--ld-cream-bg);
+    border-left: 4px solid var(--ld-brown-earth);
+    border-radius: 8px;
+    padding: 12px 16px;
+
+    h4 {
+      font-family: var(--ld-font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-green-dark);
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: var(--ld-text-muted);
+      margin: 0;
+    }
+  }
+
+  // --- 4-Step How-It-Works Cards ---
+  .ld-step-card {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+  }
+
+  .ld-step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background-color: var(--ld-green-dark);
+    color: var(--ld-cream-bg);
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // --- News Carousel Shell (Figma 02. Carousel Berita) ---
+  .ld-carousel-shell {
+    border: 2px solid var(--ld-green-primary);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--ld-white);
+  }
+
+  .ld-carousel-stage {
+    background-color: var(--ld-green-dark);
+    min-height: 360px;
+    padding: 32px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    @media (min-width: 992px) {
+      min-height: 380px;
+      padding: 48px 32px;
+    }
+  }
+
+  .ld-carousel-arrow {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background-color: var(--ld-green-primary);
+    border: 1px solid var(--ld-green-accent);
+    color: var(--ld-cream-bg);
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: #256829;
+    }
+  }
+
+  .ld-carousel-pill {
+    display: inline-block;
+    background-color: var(--ld-brown-earth);
+    color: var(--ld-cream-bg);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .ld-carousel-visual {
+    background-color: var(--ld-cream-bg);
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 210px;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .ld-carousel-dots {
+    background-color: var(--ld-white);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .ld-carousel-dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 999px;
+    border: 0;
+    background-color: var(--ld-green-accent);
+    padding: 0;
+    cursor: pointer;
+    transition: width 200ms ease, background-color 200ms ease;
+
+    &.active {
+      width: 34px;
+      background-color: var(--ld-green-dark);
+    }
+  }
+
+  .ld-news-card {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+
+    &:hover {
+      border-color: var(--ld-green-primary);
+    }
+  }
+
+  // --- Split Login / Register Card (Figma 03. Form Login User) ---
+  .ld-login-card {
+    background-color: var(--ld-white);
+    border: 2px solid var(--ld-border);
+    border-radius: 18px;
+    overflow: hidden;
+    max-width: 1060px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 500px 1fr;
+      min-height: 620px;
+    }
+  }
+
+  .ld-login-left {
+    background-color: var(--ld-green-dark);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+
+    @media (min-width: 992px) {
+      padding: 44px 40px;
+    }
+
+    img {
+      width: 100%;
+      max-width: 430px;
+      border-radius: 12px;
+    }
+  }
+
+  .ld-login-right {
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+
+    @media (min-width: 992px) {
+      padding: 44px;
+    }
+  }
+
+  // --- Form Containers & Inputs (Figma 05. Form Pengajuan Surat) ---
+  .ld-form-card {
+    background-color: var(--ld-white);
+    border: 1.5px solid var(--ld-border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    max-width: 920px;
+    margin-inline: auto;
+
+    @media (min-width: 768px) {
+      padding: 32px 36px;
+    }
+  }
+
+  .ld-field-label {
+    display: block;
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--ld-green-dark);
+    margin-bottom: 6px;
+  }
+
+  .ld-input,
+  .ld-select,
+  .ld-textarea {
+    width: 100%;
+    background-color: var(--ld-white);
+    border: 1.5px solid var(--ld-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-height: 44px;
+    font-family: var(--ld-font-body);
+    font-size: 0.875rem;
+    color: var(--ld-text-dark);
+    transition: border-color 150ms ease;
+
+    &::placeholder {
+      color: var(--ld-text-muted);
+    }
+
+    &:focus {
+      outline: 0;
+      border-color: var(--ld-green-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ld-green-primary) 20%, transparent);
+    }
+  }
+
+  .ld-textarea {
+    min-height: 82px;
+    resize: vertical;
+  }
+
+  .ld-info-box {
+    background-color: var(--ld-green-soft);
+    border: 1px solid var(--ld-green-accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--ld-green-dark);
+  }
+
+  .ld-upload-zone {
+    background-color: var(--ld-cream-bg);
+    border: 2px solid var(--ld-green-primary);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-style 150ms ease;
+
+    &:hover,
+    &.drag-over {
+      background-color: var(--ld-green-soft);
+      border-style: dashed;
+    }
+  }
+
+  // --- Status Badges (Figma UI / Badge Diproses, Disetujui, Ditolak) ---
+  .ld-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--ld-font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .ld-badge--diproses {
+    background-color: var(--ld-status-proses-bg);
+    color: var(--ld-status-proses-text);
+  }
+
+  .ld-badge--disetujui {
+    background-color: var(--ld-status-setuju-bg);
+    color: var(--ld-status-setuju-text);
+  }
+
+  .ld-badge--ditolak {
+    background-color: var(--ld-status-tolak-bg);
+    color: var(--ld-status-tolak-text);
+  }
+
+  // --- Tracking Progress Stepper ---
+  .ld-track-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    position: relative;
+  }
+
+  .ld-track-step {
+    background-color: var(--ld-cream-bg);
+    border: 1.5px solid var(--ld-border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+
+    &.is-done {
+      background-color: var(--ld-green-soft);
+      border-color: var(--ld-green-primary);
+    }
+
+    &.is-active {
+      background-color: var(--ld-status-proses-bg);
+      border-color: #d6b656;
+    }
+
+    &.is-rejected {
+      background-color: var(--ld-status-tolak-bg);
+      border-color: #d99aa0;
+    }
+  }
+
+  // --- Citizen Dashboard KPI Cards ---
+  .ld-kpi-card {
+    background-color: var(--ld-white);
+    border: 1px solid var(--ld-green-primary);
+    border-top: 4px solid var(--ld-green-primary);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+
+  // --- Clean Flat Data Table (for Citizen History) ---
+  .ld-table-wrap {
+    border: 1px solid var(--ld-border);
+    border-radius: 10px;
+    overflow-x: auto;
+    background-color: var(--ld-white);
+  }
+
+  .ld-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+
+    thead th {
+      background-color: var(--ld-green-soft);
+      color: var(--ld-green-dark);
+      font-family: var(--ld-font-body);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 12px 16px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      font-size: 0.875rem;
+      color: var(--ld-text-dark);
+      border-top: 1px solid var(--ld-border);
+      vertical-align: middle;
+    }
+  }
+
+  // --- Public Footer (Figma Nav / Public Footer) ---
+  .ld-footer {
+    background-color: var(--ld-green-dark);
+    border-top: 5px solid var(--ld-brown-earth);
+    padding-block: 44px 28px;
+    color: var(--ld-green-soft);
+  }
+
+  .ld-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 24px;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 48px;
+    }
+  }
+
+  .ld-footer-heading {
+    font-family: var(--ld-font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--ld-cream-bg);
+    margin-bottom: 8px;
+  }
+
+  .ld-footer-text {
+    font-size: 0.875rem;
+    color: var(--ld-green-soft);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .ld-footer-copy {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--ld-green-accent);
+    margin: 0;
+  }
+
+  // --- Dialog Modal Overlay (Flat Border-Defined) ---
+  .ld-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgb(27 94 32 / 55%);
+    z-index: 1080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .ld-modal-dialog {
+    background-color: var(--ld-white);
+    border: 2px solid var(--ld-border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+  }
+
+  .ld-text-muted {
+    color: var(--ld-text-muted);
+  }
+
+  .ld-text-earth {
+    color: var(--ld-brown-earth);
+  }
+}

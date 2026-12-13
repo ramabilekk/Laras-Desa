@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lacak Status Permohonan Surat — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <section class="ld-page-banner">
+        <div class="ld-container">
+          <div class="ld-breadcrumb"><a href="/index.html">Beranda</a> / Lacak Status Surat</div>
+          <h1 class="ld-banner-title">Lacak Status Permohonan Surat</h1>
+          <p class="ld-banner-subtitle">
+            Pantau progres verifikasi perangkat desa secara transparan menggunakan Kode Tiket (LRD-...) atau NIK 16 digit.
+          </p>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <div class="ld-form-card mb-4">
+            <form id="ld-track-form" class="d-flex flex-column md:d-flex md:flex-row align-items-stretch md:align-items-end gap-3">
+              <div style="flex:1;">
+                <label for="track-query" class="ld-field-label">Kode Tiket atau NIK (16 Digit) *</label>
+                <input id="track-query" type="text" class="ld-input" placeholder="Contoh: LRD-20261209-0001 atau 3204121506850001" required>
+              </div>
+              <button type="submit" class="ld-btn-primary">Cari Permohonan &rarr;</button>
+            </form>
+            <div class="d-flex flex-wrap gap-2 mt-3" style="font-size:0.8125rem;color:var(--ld-text-muted);">
+              <span>Contoh cepat:</span>
+              <button type="button" class="ld-quick-sample" data-sample="LRD-20261209-0001" style="background:var(--ld-green-soft);color:var(--ld-green-dark);border:0;border-radius:6px;padding:2px 8px;font-weight:600;cursor:pointer;">LRD-20261209-0001 (Disetujui)</button>
+              <button type="button" class="ld-quick-sample" data-sample="LRD-20261210-0002" style="background:var(--ld-status-proses-bg);color:var(--ld-status-proses-text);border:0;border-radius:6px;padding:2px 8px;font-weight:600;cursor:pointer;">LRD-20261210-0002 (Diproses)</button>
+              <button type="button" class="ld-quick-sample" data-sample="LRD-20261207-0005" style="background:var(--ld-status-tolak-bg);color:var(--ld-status-tolak-text);border:0;border-radius:6px;padding:2px 8px;font-weight:600;cursor:pointer;">LRD-20261207-0005 (Ditolak)</button>
+            </div>
+          </div>
+
+          <div id="ld-track-results" class="d-flex flex-column gap-4" style="max-width:920px;margin-inline:auto;"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, formatTanggalIndo, mountPublicChrome, renderStatusBadge } from '/assets/js/public-common.js'
+
+      await mountPublicChrome('lacak')
+
+      const input = document.getElementById('track-query')
+      const resultsEl = document.getElementById('ld-track-results')
+
+      function renderStepper(status) {
+        const step1 = 'is-done'
+        const step2 = status === 'Disetujui' ? 'is-done' : status === 'Ditolak' ? 'is-rejected' : 'is-active'
+        const step3 = status === 'Disetujui' ? 'is-done' : status === 'Ditolak' ? 'is-rejected' : ''
+        const step3Title = status === 'Ditolak' ? 'Ditolak / Perbaikan' : 'Disetujui & Siap'
+        return `
+          <div class="ld-track-stepper my-3">
+            <div class="ld-track-step ${step1}">
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:0.8125rem;color:var(--ld-green-dark);">1. Pengajuan Masuk</div>
+              <div style="font-size:0.75rem;color:var(--ld-text-muted);">Data &amp; tiket tercatat</div>
+            </div>
+            <div class="ld-track-step ${step2}">
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:0.8125rem;color:var(--ld-green-dark);">2. Verifikasi Perangkat</div>
+              <div style="font-size:0.75rem;color:var(--ld-text-muted);">${status === 'Diproses' ? 'Sedang diperiksa operator' : 'Pemeriksaan selesai'}</div>
+            </div>
+            <div class="ld-track-step ${step3}">
+              <div style="font-family:var(--ld-font-display);font-weight:700;font-size:0.8125rem;color:${status === 'Ditolak' ? 'var(--ld-status-tolak-text)' : 'var(--ld-green-dark)'};">3. ${step3Title}</div>
+              <div style="font-size:0.75rem;color:var(--ld-text-muted);">${status === 'Disetujui' ? 'Surat resmi &amp; QR terbit' : status === 'Ditolak' ? 'Lihat catatan di bawah' : 'Menunggu persetujuan'}</div>
+            </div>
+          </div>
+        `
+      }
+
+      async function searchTrack(q) {
+        if (!q) return
+        resultsEl.innerHTML = `<div class="ld-form-card text-center ld-text-muted">Mencari permohonan...</div>`
+        try {
+          const { items } = await apiFetch(`/api/track?q=${encodeURIComponent(q)}`)
+          if (!items.length) {
+            resultsEl.innerHTML = `
+              <div class="ld-form-card text-center">
+                <h3 style="font-size:1.125rem;font-weight:600;">Permohonan Tidak Ditemukan</h3>
+                <p class="ld-text-muted mb-3">Pastikan Kode Tiket (<code>LRD-YYYYMMDD-XXXX</code>) atau NIK 16 digit sudah sesuai.</p>
+                <a href="/pengajuan.html" class="ld-btn-primary">Ajukan Surat Baru &rarr;</a>
+              </div>
+            `
+            return
+          }
+
+          resultsEl.innerHTML = items
+            .map(
+              (item) => `
+              <article class="ld-form-card">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3" style="border-bottom:1px solid var(--ld-border);">
+                  <div>
+                    <div style="font-size:0.75rem;font-weight:600;color:var(--ld-brown-earth);">KODE TIKET: ${escapeHtml(item.kode_tiket)}</div>
+                    <h2 class="mb-0" style="font-size:1.25rem;font-weight:700;">${escapeHtml(item.jenis_surat_nama)}</h2>
+                  </div>
+                  ${renderStatusBadge(item.status)}
+                </div>
+
+                ${renderStepper(item.status)}
+
+                <div class="row g-3 mt-1" style="font-size:0.875rem;">
+                  <div class="col-12 sm:col-6">
+                    <span class="ld-text-muted d-block">Pemohon (Privasi Terjaga)</span>
+                    <strong>${escapeHtml(item.nama_pemohon)}</strong> (${escapeHtml(item.nik_masked)})
+                  </div>
+                  <div class="col-12 sm:col-6">
+                    <span class="ld-text-muted d-block">Tanggal Pengajuan &amp; Wilayah</span>
+                    <strong>${escapeHtml(formatTanggalIndo(item.tanggal_pengajuan))}</strong> &bull; ${escapeHtml(item.rt_rw)}
+                  </div>
+                  ${
+                    item.nomor_surat
+                      ? `<div class="col-12 sm:col-6">
+                          <span class="ld-text-muted d-block">Nomor Surat Resmi</span>
+                          <strong style="color:var(--ld-green-dark);">${escapeHtml(item.nomor_surat)}</strong>
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    item.catatan_admin
+                      ? `<div class="col-12">
+                          <div class="p-3" style="background:${item.status === 'Ditolak' ? 'var(--ld-status-tolak-bg)' : 'var(--ld-cream-bg)'};border-radius:8px;border:1px solid var(--ld-border);">
+                            <strong style="color:${item.status === 'Ditolak' ? 'var(--ld-status-tolak-text)' : 'var(--ld-green-dark)'};">Catatan Perangkat Desa:</strong>
+                            <p class="mb-0 mt-1">${escapeHtml(item.catatan_admin)}</p>
+                          </div>
+                        </div>`
+                      : ''
+                  }
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4 pt-3" style="border-top:1px solid var(--ld-border);">
+                  ${
+                    item.can_download_pdf
+                      ? `<a href="/api/submissions/${item.id}/pdf" target="_blank" class="ld-btn-primary"><i class="bi bi-file-earmark-pdf"></i> Unduh PDF Surat Resmi</a>`
+                      : item.status === 'Disetujui'
+                        ? `<a href="/login.html" class="ld-btn-primary"><i class="bi bi-lock"></i> Login Warga untuk Unduh PDF Surat</a>`
+                        : ''
+                  }
+                  ${
+                    item.status === 'Disetujui'
+                      ? `<a href="/verify.html?ticket=${encodeURIComponent(item.kode_tiket)}&no=${encodeURIComponent(item.nomor_surat || '')}" class="ld-btn-secondary"><i class="bi bi-qr-code"></i> Cek Verifikasi QR</a>`
+                      : ''
+                  }
+                  ${
+                    item.status === 'Ditolak'
+                      ? `<a href="/pengajuan.html" class="ld-btn-primary">Ajukan Ulang Surat &rarr;</a>`
+                      : ''
+                  }
+                </div>
+              </article>
+            `
+            )
+            .join('')
+        } catch (err) {
+          resultsEl.innerHTML = `<div class="ld-form-card" style="color:var(--ld-status-tolak-text);">${escapeHtml(err.message)}</div>`
+        }
+      }
+
+      document.getElementById('ld-track-form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        searchTrack(input.value.trim())
+      })
+
+      document.querySelectorAll('.ld-quick-sample').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          input.value = btn.dataset.sample
+          searchTrack(btn.dataset.sample)
+        })
+      })
+
+      const initialQ = new URLSearchParams(window.location.search).get('q')
+      if (initialQ) {
+        input.value = initialQ
+        searchTrack(initialQ)
+      }
+    </script>
+  </body>
+</html>

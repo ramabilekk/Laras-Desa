@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form CRUD Layanan — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 12. Admin - CRUD Layanan -->
+          <div class="ld-admin-panel">
+            <div id="srv-form-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <form id="srv-crud-form" class="row g-3">
+              <div class="col-12 col-md-8">
+                <label for="nama" class="ld-label">Nama Layanan *</label>
+                <input id="nama" type="text" class="ld-control" placeholder="Surat Keterangan Domisili" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="kode" class="ld-label">Kode Singkat *</label>
+                <input id="kode" type="text" maxlength="8" class="ld-control" placeholder="SKD" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="estimasi" class="ld-label">Estimasi Penyelesaian *</label>
+                <input id="estimasi" type="text" class="ld-control" value="1 Hari Kerja" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="kode_klasifikasi" class="ld-label">Kode Klasifikasi Nomor Surat</label>
+                <input id="kode_klasifikasi" type="text" class="ld-control" value="470" placeholder="470 / 401 / 510">
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="aktif" class="ld-label">Status Aktif *</label>
+                <select id="aktif" class="ld-control">
+                  <option value="1">Aktif (Tampil di Portal Warga)</option>
+                  <option value="0">Nonaktif (Disembunyikan)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="deskripsi" class="ld-label">Deskripsi Layanan *</label>
+                <textarea id="deskripsi" class="ld-control" placeholder="Surat resmi keterangan tempat tinggal warga yang berdomisili di Desa Sukamaju." required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="persyaratan" class="ld-label">Persyaratan Berkas * (pisahkan per baris atau tanda |)</label>
+                <textarea id="persyaratan" class="ld-control" placeholder="Fotokopi KTP&#10;Fotokopi KK&#10;Surat Pengantar RT/RW" required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="template_isi" class="ld-label">Template Isi Surat PDF (gunakan variabel: {{NAMA}}, {{NIK}}, {{ALAMAT}}, {{RT_RW}}, {{KEPERLUAN}})</label>
+                <textarea id="template_isi" class="ld-control" placeholder="Yang bertanda tangan di bawah ini Kepala Desa Sukamaju menerangkan bahwa {{NAMA}} (NIK: {{NIK}})..."></textarea>
+              </div>
+              <div class="col-12">
+                <label class="d-inline-flex align-items-center gap-2" style="font-weight:600;font-size:0.875rem;color:var(--ld-green-dark);cursor:pointer;">
+                  <input id="populer" type="checkbox" style="accent-color:var(--ld-green-dark);width:16px;height:16px;">
+                  Tampilkan di 4 Kartu Layanan Terpopuler pada Landing Page
+                </label>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button type="submit" class="ld-btn-primary">Simpan Layanan &#10003;</button>
+                <a href="/admin/layanan.html" class="ld-btn-secondary">Batal</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, mountAdminShell, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      const editId = new URLSearchParams(window.location.search).get('id')
+      await mountAdminShell({
+        activeMenu: 'layanan',
+        title: editId ? 'Edit Layanan Administrasi' : 'Form CRUD Layanan',
+        subtitle: 'Tambah atau ubah nama layanan, deskripsi, syarat, template PDF, dan status aktif'
+      })
+
+      if (editId) {
+        const { item } = await apiFetch(`/api/admin/services/${editId}`)
+        document.getElementById('nama').value = item.nama || ''
+        document.getElementById('kode').value = item.kode || ''
+        document.getElementById('estimasi').value = item.estimasi || ''
+        document.getElementById('kode_klasifikasi').value = item.kode_klasifikasi || '470'
+        document.getElementById('aktif').value = item.aktif ? '1' : '0'
+        document.getElementById('deskripsi').value = item.deskripsi || ''
+        document.getElementById('persyaratan').value = item.persyaratan || ''
+        document.getElementById('template_isi').value = item.template_isi || ''
+        document.getElementById('populer').checked = Boolean(item.populer)
+      }
+
+      document.getElementById('srv-crud-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const payload = {
+          nama: document.getElementById('nama').value.trim(),
+          kode: document.getElementById('kode').value.trim().toUpperCase(),
+          estimasi: document.getElementById('estimasi').value.trim(),
+          kode_klasifikasi: document.getElementById('kode_klasifikasi').value.trim(),
+          aktif: document.getElementById('aktif').value === '1',
+          deskripsi: document.getElementById('deskripsi').value.trim(),
+          persyaratan: document.getElementById('persyaratan').value.trim(),
+          template_isi: document.getElementById('template_isi').value.trim(),
+          populer: document.getElementById('populer').checked
+        }
+        try {
+          if (editId) {
+            await apiFetch(`/api/admin/services/${editId}`, { method: 'PUT', body: payload })
+          } else {
+            await apiFetch('/api/admin/services', { method: 'POST', body: payload })
+          }
+          window.location.href = '/admin/layanan.html'
+        } catch (err) {
+          showBannerMessage('srv-form-msg', err.message, 'error')
+        }
+      })
+    </script>
+  </body>
+</html>

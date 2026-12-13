@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Administrasi Desa — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Pending Citizen Verification Notice -->
+          <div id="pending-users-banner" class="d-none mb-4 p-3 flex-wrap align-items-center justify-content-between gap-2" style="background:var(--ld-status-proses-bg);border:1px solid #e6cf8b;border-radius:10px;color:var(--ld-status-proses-text);font-size:0.875rem;">
+            <div>
+              <i class="bi bi-person-exclamation me-1"></i>
+              Ada <strong id="pending-users-count">0</strong> pendaftaran akun warga menunggu verifikasi Perangkat Desa.
+            </div>
+            <a href="/admin/akun-warga.html" class="ld-action-pill ld-action-pill--edit">Buka Verifikasi Akun &rarr;</a>
+          </div>
+
+          <!-- 4 KPI Cards (Exact Figma 06. Admin - Dashboard) -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="ld-admin-kpi">
+                <p class="kpi-label">Total Data Warga</p>
+                <p class="kpi-value" id="kpi-warga">-</p>
+                <p class="kpi-caption" id="kpi-warga-sub">4 Dusun / 12 RT</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="ld-admin-kpi">
+                <p class="kpi-label">Pengajuan Bulan Ini</p>
+                <p class="kpi-value" id="kpi-bulan">-</p>
+                <p class="kpi-caption" id="kpi-bulan-sub">Surat administrasi</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="ld-admin-kpi">
+                <p class="kpi-label">Menunggu Diproses</p>
+                <p class="kpi-value" id="kpi-proses">-</p>
+                <p class="kpi-caption">Perlu verifikasi segera</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="ld-admin-kpi">
+                <p class="kpi-label">Layanan Aktif</p>
+                <p class="kpi-value" id="kpi-layanan">-</p>
+                <p class="kpi-caption">Tersedia di portal publik</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Charts (Chart.js) -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-7">
+              <div class="ld-admin-panel h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h2 class="ld-panel-title" style="font-size:1.05rem;">Tren Pengajuan Surat Bulanan</h2>
+                  <span style="font-size:0.75rem;color:var(--ld-text-muted);font-weight:600;">6 Bulan Terakhir</span>
+                </div>
+                <div style="height:230px;">
+                  <canvas id="chart-monthly"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-5">
+              <div class="ld-admin-panel h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h2 class="ld-panel-title" style="font-size:1.05rem;">Distribusi Jenis Layanan Surat</h2>
+                  <span style="font-size:0.75rem;color:var(--ld-text-muted);font-weight:600;">Proporsi Permohonan</span>
+                </div>
+                <div style="height:230px;">
+                  <canvas id="chart-services"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Submissions Table (Exact Figma 06. Admin - Dashboard) -->
+          <div class="ld-admin-panel">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h2 class="ld-panel-title">Pengajuan Surat Terbaru</h2>
+              <a href="/admin/pengajuan.html" class="ld-btn-secondary" style="padding:7px 14px;min-height:38px;font-size:0.8125rem;">
+                Lihat Semua Pengajuan &rarr;
+              </a>
+            </div>
+
+            <div class="ld-admin-table-wrap">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:52px;">No</th>
+                    <th>Pemohon</th>
+                    <th>Jenis Surat</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-submissions-tbody">
+                  <tr><td colspan="6" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script src="/vendor/chartjs/chart.umd.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, renderStatusBadge } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'dashboard',
+        title: 'Dashboard Administrasi Desa',
+        subtitle: 'Ringkasan pelayanan surat dan data kependudukan Desa Sukamaju'
+      })
+
+      let monthlyChart = null
+      let servicesChart = null
+
+      async function loadDashboard() {
+        const data = await apiFetch('/api/admin/dashboard')
+        document.getElementById('kpi-warga').textContent = Number(data.kpi.total_warga).toLocaleString('id-ID')
+        document.getElementById('kpi-warga-sub').textContent = data.kpi.total_warga_label
+        document.getElementById('kpi-bulan').textContent = data.kpi.pengajuan_bulan_ini
+        document.getElementById('kpi-bulan-sub').textContent = `Total arsip: ${data.kpi.total_pengajuan} surat`
+        document.getElementById('kpi-proses').textContent = data.kpi.menunggu_diproses
+        document.getElementById('kpi-layanan').textContent = data.kpi.layanan_aktif
+
+        if (data.kpi.akun_menunggu_verifikasi > 0) {
+          document.getElementById('pending-users-count').textContent = data.kpi.akun_menunggu_verifikasi
+          const banner = document.getElementById('pending-users-banner')
+          banner.classList.remove('d-none')
+          banner.classList.add('d-flex')
+        }
+
+        // Charts
+        const monthlyCtx = document.getElementById('chart-monthly')
+        if (monthlyChart) monthlyChart.destroy()
+        monthlyChart = new Chart(monthlyCtx, {
+          type: 'bar',
+          data: {
+            labels: data.charts.monthly_trend.map((m) => m.bulan),
+            datasets: [
+              {
+                label: 'Disetujui',
+                data: data.charts.monthly_trend.map((m) => m.disetujui),
+                backgroundColor: '#1b5e20',
+                borderRadius: 6
+              },
+              {
+                label: 'Diproses',
+                data: data.charts.monthly_trend.map((m) => m.diproses),
+                backgroundColor: '#e6b800',
+                borderRadius: 6
+              },
+              {
+                label: 'Ditolak',
+                data: data.charts.monthly_trend.map((m) => m.ditolak),
+                backgroundColor: '#c95461',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#edf2ea' } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { position: 'bottom' } }
+          }
+        })
+
+        const servicesCtx = document.getElementById('chart-services')
+        if (servicesChart) servicesChart.destroy()
+        servicesChart = new Chart(servicesCtx, {
+          type: 'doughnut',
+          data: {
+            labels: data.charts.service_distribution.map((s) => s.label),
+            datasets: [
+              {
+                data: data.charts.service_distribution.map((s) => s.total),
+                backgroundColor: ['#1b5e20', '#2e7d32', '#795548', '#a5d6a7', '#d7c7a5', '#526152'],
+                borderWidth: 2,
+                borderColor: '#ffffff'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+          }
+        })
+
+        // Recent table
+        const tbody = document.getElementById('recent-submissions-tbody')
+        tbody.innerHTML = data.recent_submissions
+          .map(
+            (row, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>
+                <div style="font-weight:600;">${escapeHtml(row.nama_pemohon)}</div>
+                <div style="font-size:0.75rem;color:var(--ld-text-muted);">${escapeHtml(row.kode_tiket)}</div>
+              </td>
+              <td>${escapeHtml(row.jenis_surat_nama)}</td>
+              <td>${escapeHtml(row.tanggal_pengajuan)}</td>
+              <td>${renderStatusBadge(row.status)}</td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  <a href="/admin/pengajuan-form.html?id=${row.id}" class="ld-action-pill ld-action-pill--edit">Edit</a>
+                  ${
+                    row.status === 'Disetujui'
+                      ? `<a href="/api/submissions/${row.id}/pdf" target="_blank" class="ld-action-pill ld-action-pill--pdf"><i class="bi bi-file-earmark-pdf"></i> PDF</a>`
+                      : ''
+                  }
+                  ${
+                    row.whatsapp_url
+                      ? `<a href="${escapeHtml(row.whatsapp_url)}" target="_blank" rel="noopener" class="ld-action-pill ld-action-pill--wa" title="Kirim update via WhatsApp"><i class="bi bi-whatsapp"></i> WA</a>`
+                      : ''
+                  }
+                  <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-sub" data-id="${row.id}">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join('')
+
+        tbody.querySelectorAll('.btn-del-sub').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!window.confirm('Hapus data pengajuan surat ini?')) return
+            await apiFetch(`/api/admin/submissions/${btn.dataset.id}`, { method: 'DELETE' })
+            loadDashboard()
+          })
+        })
+      }
+
+      loadDashboard()
+    </script>
+  </body>
+</html>

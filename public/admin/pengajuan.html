@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List Pengajuan Surat — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 09. Admin - List Pengajuan Surat -->
+          <div class="ld-admin-panel">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+              <div class="d-flex flex-wrap gap-3 flex-grow-1">
+                <div style="width:100%;max-width:320px;">
+                  <label for="search-sub" class="ld-label">Cari Pengajuan</label>
+                  <input id="search-sub" type="search" class="ld-control" placeholder="Cari pemohon, jenis surat, no resi...">
+                </div>
+                <div style="width:100%;max-width:260px;">
+                  <label for="filter-status" class="ld-label">Filter Status</label>
+                  <select id="filter-status" class="ld-control">
+                    <option value="Semua">Semua Status (Diproses/Disetujui/Ditolak)</option>
+                    <option value="Diproses">Diproses</option>
+                    <option value="Disetujui">Disetujui</option>
+                    <option value="Ditolak">Ditolak</option>
+                  </select>
+                </div>
+              </div>
+              <a href="/admin/pengajuan-form.html" class="ld-btn-primary">+ Tambah Pengajuan</a>
+            </div>
+
+            <div class="ld-admin-table-wrap mb-3">
+              <table class="ld-admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:52px;">No</th>
+                    <th>Pemohon &amp; Tiket</th>
+                    <th>Jenis Surat</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="sub-tbody">
+                  <tr><td colspan="6" class="text-center py-4" style="color:var(--ld-text-muted);">Memuat pengajuan surat...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div id="sub-pagination-info" style="font-weight:600;font-size:0.875rem;color:var(--ld-text-muted);"></div>
+              <div id="sub-pagination-controls" class="d-flex align-items-center gap-1"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, mountAdminShell, renderStatusBadge } from '/assets/js/admin-common.js?v=2'
+
+      await mountAdminShell({
+        activeMenu: 'pengajuan',
+        title: 'List Pengajuan Surat',
+        subtitle: 'Search bar, filter status, badge warna, cetak PDF resmi, dan kirim update WhatsApp'
+      })
+
+      let currentPage = 1
+      const searchEl = document.getElementById('search-sub')
+      const statusEl = document.getElementById('filter-status')
+
+      async function loadSubmissions(page = 1) {
+        currentPage = page
+        const qs = new URLSearchParams({
+          page: String(page),
+          limit: '8',
+          q: searchEl.value.trim(),
+          status: statusEl.value
+        })
+        const res = await apiFetch(`/api/admin/submissions?${qs.toString()}`)
+        const tbody = document.getElementById('sub-tbody')
+        if (!res.items.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color:var(--ld-text-muted);">Tidak ada pengajuan yang sesuai filter.</td></tr>`
+        } else {
+          tbody.innerHTML = res.items
+            .map(
+              (row, idx) => `
+              <tr>
+                <td>${(res.pagination.page - 1) * res.pagination.limit + idx + 1}</td>
+                <td>
+                  <div style="font-weight:600;">${escapeHtml(row.nama_pemohon)}</div>
+                  <div style="font-size:0.75rem;color:var(--ld-text-muted);">${escapeHtml(row.kode_tiket)} ${row.nomor_surat ? '• ' + escapeHtml(row.nomor_surat) : ''}</div>
+                </td>
+                <td>${escapeHtml(row.jenis_surat_nama)}</td>
+                <td>${escapeHtml(row.tanggal_pengajuan)}</td>
+                <td>${renderStatusBadge(row.status)}</td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1">
+                    <a href="/admin/pengajuan-form.html?id=${row.id}" class="ld-action-pill ld-action-pill--edit">Edit</a>
+                    ${
+                      row.status === 'Disetujui'
+                        ? `<a href="/api/submissions/${row.id}/pdf" target="_blank" class="ld-action-pill ld-action-pill--pdf"><i class="bi bi-file-earmark-pdf"></i> PDF</a>`
+                        : ''
+                    }
+                    ${
+                      row.whatsapp_url
+                        ? `<a href="${escapeHtml(row.whatsapp_url)}" target="_blank" rel="noopener" class="ld-action-pill ld-action-pill--wa"><i class="bi bi-whatsapp"></i> WA</a>`
+                        : ''
+                    }
+                    <button type="button" class="ld-action-pill ld-action-pill--delete btn-del-sub" data-id="${row.id}">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            `
+            )
+            .join('')
+
+          tbody.querySelectorAll('.btn-del-sub').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!window.confirm('Hapus pengajuan surat ini?')) return
+              await apiFetch(`/api/admin/submissions/${btn.dataset.id}`, { method: 'DELETE' })
+              loadSubmissions(currentPage)
+            })
+          })
+        }
+
+        const p = res.pagination
+        const start = p.total === 0 ? 0 : (p.page - 1) * p.limit + 1
+        const end = Math.min(p.page * p.limit, p.total)
+        document.getElementById('sub-pagination-info').textContent = `Menampilkan ${start}–${end} dari ${p.total} pengajuan`
+
+        const controls = document.getElementById('sub-pagination-controls')
+        let html = `<button type="button" class="ld-pagination-link" data-page="${p.page - 1}" ${p.page <= 1 ? 'disabled' : ''}>&larr; Sebelumnya</button>`
+        for (let i = 1; i <= p.total_pages; i++) {
+          html += `<button type="button" class="ld-pagination-link ${i === p.page ? 'active' : ''}" data-page="${i}">${i === p.page ? `[ ${i} ]` : i}</button>`
+        }
+        html += `<button type="button" class="ld-pagination-link" data-page="${p.page + 1}" ${p.page >= p.total_pages ? 'disabled' : ''}>Berikutnya &rarr;</button>`
+        controls.innerHTML = html
+        controls.querySelectorAll('button[data-page]').forEach((b) => {
+          b.addEventListener('click', () => loadSubmissions(Number(b.dataset.page)))
+        })
+      }
+
+      let timer
+      searchEl.addEventListener('input', () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => loadSubmissions(1), 200)
+      })
+      statusEl.addEventListener('change', () => loadSubmissions(1))
+
+      loadSubmissions(1)
+    </script>
+  </body>
+</html>

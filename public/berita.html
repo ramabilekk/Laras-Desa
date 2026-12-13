@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Berita &amp; Pengumuman Desa — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main>
+      <!-- Page Banner (#2E7D32 — Figma 02. Carousel Berita & Pengumuman) -->
+      <section class="ld-page-banner">
+        <div class="ld-container">
+          <div class="ld-breadcrumb"><a href="/index.html">Beranda</a> / Berita &amp; Pengumuman</div>
+          <h1 class="ld-banner-title">Berita &amp; Pengumuman Desa</h1>
+          <p class="ld-banner-subtitle">
+            Informasi resmi kegiatan desa, jadwal posyandu, musyawarah desa, dan pengumuman warga.
+          </p>
+        </div>
+      </section>
+
+      <section class="ld-section">
+        <div class="ld-container">
+          <!-- Interactive Carousel Shell -->
+          <div id="ld-carousel-shell" class="ld-carousel-shell mb-5" tabindex="0" aria-label="Slider berita utama Desa Sukamaju">
+            <div class="ld-carousel-stage">
+              <button type="button" id="carousel-prev" class="ld-carousel-arrow" aria-label="Slide sebelumnya">&lsaquo;</button>
+
+              <div class="d-flex flex-column lg:d-flex lg:flex-row align-items-start lg:align-items-center justify-content-between gap-4 flex-grow-1">
+                <div class="d-flex flex-column align-items-start gap-3" style="max-width:700px;">
+                  <span id="slide-meta" class="ld-carousel-pill">Pemerintahan &bull; 10 Desember 2026</span>
+                  <h2 id="slide-title" class="mb-0" style="font-size:clamp(1.375rem,2.6vw,2rem);font-weight:700;color:var(--ld-cream-bg);">
+                    Memuat berita utama...
+                  </h2>
+                  <p id="slide-summary" class="mb-0" style="font-size:1rem;color:var(--ld-green-soft);max-width:680px;"></p>
+                  <button type="button" id="slide-read-more" class="ld-btn-secondary">Baca Selengkapnya &rarr;</button>
+                </div>
+
+                <div class="ld-carousel-visual">
+                  <div>
+                    <div id="slide-visual-badge" style="font-family:var(--ld-font-display);font-weight:700;font-size:1.25rem;color:var(--ld-green-dark);margin-bottom:8px;">
+                      MUSDES 2026
+                    </div>
+                    <p id="slide-visual-caption" class="mb-0" style="font-weight:600;font-size:0.875rem;color:var(--ld-text-muted);">
+                      Ilustrasi / Foto Kegiatan Utama Desa Sukamaju
+                    </p>
+                  </div>
+                  <div class="pt-3" style="border-top:1px solid var(--ld-border);font-size:0.75rem;font-weight:600;color:var(--ld-brown-earth);">
+                    <i class="bi bi-geo-alt-fill me-1"></i> Balai Desa Sukamaju
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="carousel-next" class="ld-carousel-arrow" aria-label="Slide berikutnya">&rsaquo;</button>
+            </div>
+            <div id="carousel-dots" class="ld-carousel-dots" role="tablist" aria-label="Indikator slide berita"></div>
+          </div>
+
+          <!-- Archive Section -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <h2 class="mb-0" style="font-size:1.5rem;font-weight:700;">Arsip Pengumuman Lainnya</h2>
+            <div class="d-flex flex-wrap gap-2" id="news-category-filters">
+              <button type="button" class="ld-btn-primary" style="padding:7px 14px;min-height:36px;font-size:0.8125rem;" data-cat="Semua">Semua</button>
+              <button type="button" class="ld-btn-secondary" style="padding:7px 14px;min-height:36px;font-size:0.8125rem;" data-cat="Pemerintahan">Pemerintahan</button>
+              <button type="button" class="ld-btn-secondary" style="padding:7px 14px;min-height:36px;font-size:0.8125rem;" data-cat="Kesehatan">Kesehatan</button>
+              <button type="button" class="ld-btn-secondary" style="padding:7px 14px;min-height:36px;font-size:0.8125rem;" data-cat="Kegiatan Warga">Kegiatan Warga</button>
+              <button type="button" class="ld-btn-secondary" style="padding:7px 14px;min-height:36px;font-size:0.8125rem;" data-cat="Pengumuman">Pengumuman</button>
+            </div>
+          </div>
+
+          <div id="ld-news-archive" class="ld-services-grid-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full Article Modal -->
+    <div id="ld-article-modal" class="ld-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+      <div class="ld-modal-dialog">
+        <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+          <div>
+            <span id="article-modal-meta" class="ld-carousel-pill mb-2"></span>
+            <h3 id="article-modal-title" class="mb-0" style="font-size:1.375rem;font-weight:700;"></h3>
+          </div>
+          <button type="button" id="article-modal-close" class="ld-btn-secondary" style="padding:6px 14px;min-height:38px;">Tutup</button>
+        </div>
+        <div id="article-modal-body" style="white-space:pre-line;line-height:1.7;color:var(--ld-text-dark);font-size:0.95rem;"></div>
+      </div>
+    </div>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, escapeHtml, formatTanggalIndo, formatTanggalSingkat, mountPublicChrome } from '/assets/js/public-common.js'
+
+      await mountPublicChrome('berita')
+
+      let featuredSlides = []
+      let currentSlide = 0
+      let autoplayTimer = null
+      let allArchive = []
+
+      const modal = document.getElementById('ld-article-modal')
+      function openArticle(item) {
+        document.getElementById('article-modal-meta').textContent = `${item.kategori} • ${formatTanggalIndo(item.tanggal)}`
+        document.getElementById('article-modal-title').textContent = item.judul
+        document.getElementById('article-modal-body').textContent = item.konten || item.ringkasan
+        modal.classList.remove('d-none')
+      }
+      document.getElementById('article-modal-close').addEventListener('click', () => modal.classList.add('d-none'))
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('d-none')
+      })
+
+      function renderSlide() {
+        if (!featuredSlides.length) return
+        const item = featuredSlides[currentSlide]
+        document.getElementById('slide-meta').textContent = `${item.kategori} • ${formatTanggalIndo(item.tanggal)}`
+        document.getElementById('slide-title').textContent = item.judul
+        document.getElementById('slide-summary').textContent = item.ringkasan
+        document.getElementById('slide-visual-badge').textContent = item.badge_visual || item.kategori.toUpperCase()
+        document.getElementById('slide-visual-caption').textContent = item.caption_visual || 'Kegiatan Desa Sukamaju'
+        document.getElementById('slide-read-more').onclick = () => openArticle(item)
+
+        const dotsEl = document.getElementById('carousel-dots')
+        dotsEl.innerHTML = featuredSlides
+          .map(
+            (_s, idx) =>
+              `<button type="button" class="ld-carousel-dot ${idx === currentSlide ? 'active' : ''}" aria-label="Slide ${idx + 1}" data-slide="${idx}"></button>`
+          )
+          .join('')
+        dotsEl.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentSlide = Number(btn.dataset.slide)
+            renderSlide()
+          })
+        })
+      }
+
+      function nextSlide() {
+        if (!featuredSlides.length) return
+        currentSlide = (currentSlide + 1) % featuredSlides.length
+        renderSlide()
+      }
+
+      function prevSlide() {
+        if (!featuredSlides.length) return
+        currentSlide = (currentSlide - 1 + featuredSlides.length) % featuredSlides.length
+        renderSlide()
+      }
+
+      function startAutoplay() {
+        clearInterval(autoplayTimer)
+        autoplayTimer = setInterval(nextSlide, 5500)
+      }
+
+      function renderArchive(kategori = 'Semua') {
+        const list = kategori === 'Semua' ? allArchive : allArchive.filter((n) => n.kategori === kategori)
+        const container = document.getElementById('ld-news-archive')
+        if (!list.length) {
+          container.innerHTML = `<div class="p-4" style="background:var(--ld-white);border:1px solid var(--ld-border);border-radius:12px;">Belum ada pengumuman pada kategori ini.</div>`
+          return
+        }
+        container.innerHTML = list
+          .map(
+            (n) => `
+            <article class="ld-news-card" data-news-id="${n.id}">
+              <span style="font-weight:600;font-size:0.75rem;color:var(--ld-brown-earth);">
+                ${escapeHtml(n.kategori)} &bull; ${escapeHtml(formatTanggalSingkat(n.tanggal))}
+              </span>
+              <h3 class="mb-0" style="font-size:1.125rem;font-weight:600;color:var(--ld-green-dark);">
+                ${escapeHtml(n.judul)}
+              </h3>
+              <p class="mb-0" style="font-size:0.875rem;color:var(--ld-text-muted);flex-grow:1;">
+                ${escapeHtml(n.ringkasan)}
+              </p>
+              <span style="font-family:var(--ld-font-display);font-weight:600;font-size:0.8125rem;color:var(--ld-green-primary);">
+                Baca detail &rarr;
+              </span>
+            </article>
+          `
+          )
+          .join('')
+        container.querySelectorAll('[data-news-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const found = list.find((item) => item.id === Number(card.dataset.newsId))
+            if (found) openArticle(found)
+          })
+        })
+      }
+
+      document.getElementById('carousel-next').addEventListener('click', nextSlide)
+      document.getElementById('carousel-prev').addEventListener('click', prevSlide)
+      const shell = document.getElementById('ld-carousel-shell')
+      shell.addEventListener('mouseenter', () => clearInterval(autoplayTimer))
+      shell.addEventListener('mouseleave', startAutoplay)
+      shell.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide()
+        if (e.key === 'ArrowLeft') prevSlide()
+      })
+
+      let touchStartX = 0
+      shell.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX }, { passive: true })
+      shell.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX
+        if (Math.abs(diff) > 45) diff < 0 ? nextSlide() : prevSlide()
+      })
+
+      document.querySelectorAll('#news-category-filters button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#news-category-filters button').forEach((b) => {
+            b.className = 'ld-btn-secondary'
+            b.style.cssText = 'padding:7px 14px;min-height:36px;font-size:0.8125rem;'
+          })
+          btn.className = 'ld-btn-primary'
+          btn.style.cssText = 'padding:7px 14px;min-height:36px;font-size:0.8125rem;'
+          renderArchive(btn.dataset.cat)
+        })
+      })
+
+      const data = await apiFetch('/api/news')
+      featuredSlides = data.featured.length ? data.featured : data.items.slice(0, 4)
+      allArchive = data.archive.length ? data.archive : data.items
+      renderSlide()
+      renderArchive('Semua')
+      startAutoplay()
+    </script>
+  </body>
+</html>

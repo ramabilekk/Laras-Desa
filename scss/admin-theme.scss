@@ -1,0 +1,540 @@
+// =============================================================================
+// LarasDesa — AdminLTE 4 Custom Figma Skin (Isolated from Bootstrap 6)
+// Loaded after /vendor/adminlte/css/adminlte.min.css
+// Matches Figma Page 02: Backend Admin (Screens 06–12) & DESIGN.md
+// =============================================================================
+
+:root {
+  --ld-green-dark: #1b5e20;
+  --ld-green-dark-hover: #144818;
+  --ld-green-primary: #2e7d32;
+  --ld-green-accent: #a5d6a7;
+  --ld-green-soft: #e8f5e9;
+  --ld-cream-bg: #fff8e1;
+  --ld-cream-panel: #f7f0d4;
+  --ld-brown-earth: #795548;
+  --ld-white: #ffffff;
+  --ld-border: #d7e2d0;
+  --ld-text-dark: #1e2a1e;
+  --ld-text-muted: #526152;
+  --ld-status-proses-bg: #fff3cd;
+  --ld-status-proses-text: #856404;
+  --ld-status-setuju-bg: #d4edda;
+  --ld-status-setuju-text: #1b5e20;
+  --ld-status-tolak-bg: #f8d7da;
+  --ld-status-tolak-text: #842029;
+  --lte-sidebar-width: 260px;
+  --bs-body-bg: #fff8e1;
+  --bs-body-color: #1e2a1e;
+  --bs-body-font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bs-primary: #1b5e20;
+  --bs-border-color: #d7e2d0;
+}
+
+body.layout-fixed {
+  background-color: var(--ld-cream-bg);
+  color: var(--ld-text-dark);
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.font-display {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ld-green-dark);
+}
+
+// --- Belt-and-suspenders CSS Grid safety for AdminLTE 4 (.app-wrapper) ---
+.app-wrapper {
+  display: grid;
+  grid-template-areas:
+    "lte-app-sidebar lte-app-header"
+    "lte-app-sidebar lte-app-main"
+    "lte-app-sidebar lte-app-footer";
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: min-content 1fr min-content;
+  min-height: 100vh;
+  background-color: var(--ld-cream-bg);
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lte-app-header"
+      "lte-app-main"
+      "lte-app-footer";
+  }
+}
+
+#ld-admin-sidebar-slot {
+  grid-area: lte-app-sidebar;
+  width: 260px;
+  background-color: var(--ld-green-dark);
+
+  @media (max-width: 991.98px) {
+    display: none;
+  }
+}
+
+#ld-admin-header-slot {
+  grid-area: lte-app-header;
+}
+
+// --- AdminLTE Sidebar skinned to Figma Nav / Admin Sidebar (260px, #1B5E20, 4px right #795548) ---
+.app-sidebar.ld-admin-sidebar {
+  grid-area: lte-app-sidebar;
+  background-color: var(--ld-green-dark) !important;
+  border-right: 4px solid var(--ld-brown-earth) !important;
+  box-shadow: none !important;
+  width: 260px;
+  min-width: 260px;
+  max-width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1038;
+
+  @media (max-width: 991.98px) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    margin-left: -260px;
+    transition: margin-left 220ms ease;
+  }
+
+  .sidebar-brand {
+    border-bottom: 1px solid rgba(165, 214, 167, 0.22);
+    height: auto;
+    padding: 20px 16px 16px;
+    justify-content: flex-start;
+    flex-shrink: 0;
+  }
+
+  .ld-sidebar-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+
+    img {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-main {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-cream-bg);
+      line-height: 1.2;
+      display: block;
+    }
+
+    .brand-sub {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--ld-green-accent);
+      line-height: 1.2;
+      display: block;
+    }
+  }
+
+  .sidebar-wrapper {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .sidebar-menu {
+    gap: 6px;
+
+    .nav-link {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ld-cream-bg) !important;
+      padding: 11px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 150ms ease;
+
+      i {
+        font-size: 1rem;
+        color: var(--ld-green-accent);
+      }
+
+      &:hover {
+        background-color: rgba(46, 125, 50, 0.55) !important;
+        color: #ffffff !important;
+      }
+
+      &.active {
+        background-color: var(--ld-green-primary) !important;
+        color: var(--ld-cream-bg) !important;
+
+        i {
+          color: var(--ld-cream-bg);
+        }
+      }
+    }
+  }
+
+  .ld-sidebar-logout {
+    width: 100%;
+    background-color: var(--ld-brown-earth);
+    color: var(--ld-cream-bg);
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: #634338;
+    }
+  }
+}
+
+body.sidebar-open .app-sidebar.ld-admin-sidebar {
+  @media (max-width: 991.98px) {
+    margin-left: 0 !important;
+  }
+}
+
+// --- Admin Topbar (Figma Admin Topbar: #FFFFFF, 1.5px bottom #D7E2D0) ---
+.app-header.ld-admin-topbar {
+  grid-area: lte-app-header;
+  width: 100%;
+  background-color: var(--ld-white) !important;
+  border-bottom: 1.5px solid var(--ld-border) !important;
+  box-shadow: none !important;
+  min-height: 76px;
+  padding: 14px 24px;
+
+  @media (min-width: 992px) {
+    padding: 16px 32px;
+  }
+
+  .ld-topbar-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.375rem;
+    color: var(--ld-green-dark);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .ld-topbar-subtitle {
+    font-size: 0.8125rem;
+    color: var(--ld-text-muted);
+    margin: 2px 0 0;
+  }
+}
+
+// --- Admin Main Content Area (#FFF8E1) ---
+.app-main.ld-admin-main {
+  grid-area: lte-app-main;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--ld-cream-bg) !important;
+  padding: 24px 20px 40px;
+
+  @media (min-width: 992px) {
+    padding: 28px 32px 44px;
+  }
+}
+
+// --- KPI Cards (Figma 06. Admin Dashboard: 4px top #2E7D32, 1px other sides #2E7D32) ---
+.ld-admin-kpi {
+  background-color: var(--ld-white);
+  border: 1px solid var(--ld-green-primary);
+  border-top: 4px solid var(--ld-green-primary);
+  border-radius: 12px;
+  padding: 18px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .kpi-label {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--ld-text-muted);
+    margin: 0;
+  }
+
+  .kpi-value {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.875rem;
+    color: var(--ld-green-dark);
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .kpi-caption {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--ld-brown-earth);
+    margin: 0;
+  }
+}
+
+// --- Workspace Panel Card (Flat, zero shadow, 1px #D7E2D0, radius 12px) ---
+.ld-admin-panel {
+  background-color: var(--ld-white);
+  border: 1px solid var(--ld-border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: none;
+}
+
+.ld-panel-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ld-green-dark);
+  margin: 0;
+}
+
+// --- Buttons ---
+.ld-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--ld-green-dark);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 11px 22px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--ld-green-dark-hover);
+    color: #ffffff;
+  }
+}
+
+.ld-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--ld-green-dark);
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--ld-green-primary);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ld-green-soft);
+    color: var(--ld-green-dark);
+  }
+}
+
+// --- Admin Form Controls ---
+.ld-label {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ld-green-dark);
+  margin-bottom: 6px;
+}
+
+.ld-control {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1.5px solid var(--ld-border);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  color: var(--ld-text-dark);
+
+  &:focus {
+    outline: 0;
+    border-color: var(--ld-green-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.16);
+  }
+}
+
+textarea.ld-control {
+  min-height: 90px;
+}
+
+// --- Admin Data Table (Figma #E8F5E9 header, 1px #D7E2D0 dividers, radius 10px) ---
+.ld-admin-table-wrap {
+  border: 1px solid var(--ld-border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.ld-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+
+  thead th {
+    background-color: var(--ld-green-soft);
+    color: var(--ld-green-dark);
+    font-family: "Open Sans", sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ld-border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    background-color: #ffffff;
+    color: var(--ld-text-dark);
+    font-size: 0.875rem;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--ld-border);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+// --- Badges & Action Pills ---
+.ld-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.ld-badge--diproses {
+  background-color: var(--ld-status-proses-bg);
+  color: var(--ld-status-proses-text);
+}
+
+.ld-badge--disetujui {
+  background-color: var(--ld-status-setuju-bg);
+  color: var(--ld-status-setuju-text);
+}
+
+.ld-badge--ditolak {
+  background-color: var(--ld-status-tolak-bg);
+  color: var(--ld-status-tolak-text);
+}
+
+.ld-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ld-action-pill--edit {
+  background-color: var(--ld-green-soft);
+  color: var(--ld-green-dark);
+
+  &:hover {
+    background-color: #d4edda;
+    color: var(--ld-green-dark);
+  }
+}
+
+.ld-action-pill--delete {
+  background-color: var(--ld-status-tolak-bg);
+  color: var(--ld-status-tolak-text);
+
+  &:hover {
+    background-color: #f1c0c5;
+    color: var(--ld-status-tolak-text);
+  }
+}
+
+.ld-action-pill--wa {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+
+  &:hover {
+    background-color: #1b5e20;
+    color: #ffffff;
+  }
+}
+
+.ld-action-pill--pdf {
+  background-color: var(--ld-cream-bg);
+  color: var(--ld-brown-earth);
+  border: 1px solid #d7c7a5;
+
+  &:hover {
+    background-color: var(--ld-brown-earth);
+    color: var(--ld-cream-bg);
+  }
+}
+
+.ld-pagination-link {
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ld-green-dark);
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &.active {
+    background-color: var(--ld-green-soft);
+  }
+
+  &:disabled {
+    color: var(--ld-text-muted);
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

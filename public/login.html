@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk ke Akun — LarasDesa Desa Sukamaju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/public.css">
+  </head>
+  <body>
+    <div id="ld-public-navbar"></div>
+
+    <main class="ld-section">
+      <div class="ld-container">
+        <!-- Split 2-Column Login Card (Exact Figma 03. Form Login User) -->
+        <div class="ld-login-card">
+          <div class="ld-login-left">
+            <img src="/assets/img/hero-balai-desa.svg" alt="Ilustrasi Portal LarasDesa Desa Sukamaju" width="430" height="270">
+            <p class="ld-handwritten ld-handwritten--light mb-0">Melayani Sepenuh Hati</p>
+            <h1 class="mb-0" style="font-size:1.625rem;font-weight:700;color:var(--ld-cream-bg);">
+              Selamat Datang di Portal LarasDesa
+            </h1>
+            <p class="mb-0" style="font-size:0.9375rem;color:var(--ld-green-soft);">
+              Masuk dengan NIK warga atau akun perangkat desa untuk memantau dan memproses layanan administrasi.
+            </p>
+          </div>
+
+          <div class="ld-login-right">
+            <div>
+              <h2 class="mb-1" style="font-size:2rem;font-weight:700;">Masuk ke Akun</h2>
+              <p class="mb-0 ld-text-muted" style="font-size:0.9375rem;">
+                Gunakan NIK (warga) atau Username perangkat desa.
+              </p>
+            </div>
+
+            <div id="login-alert" class="d-none p-3" style="background:var(--ld-status-tolak-bg);color:var(--ld-status-tolak-text);border-radius:8px;font-size:0.875rem;font-weight:600;"></div>
+
+            <form id="ld-login-form" class="d-flex flex-column gap-3">
+              <div>
+                <label for="identifier" class="ld-field-label">NIK / Username</label>
+                <input id="identifier" name="identifier" type="text" class="ld-input" placeholder="Masukkan NIK (16 digit) atau Username" required>
+              </div>
+              <div>
+                <label for="password" class="ld-field-label">Password</label>
+                <input id="password" name="password" type="password" class="ld-input" placeholder="••••••••••••" required>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between" style="font-family:var(--ld-font-display);font-weight:600;font-size:0.875rem;">
+                <label class="d-inline-flex align-items-center gap-2 m-0" style="cursor:pointer;color:var(--ld-text-dark);">
+                  <input type="checkbox" id="remember-me" checked style="accent-color:var(--ld-green-dark);width:16px;height:16px;">
+                  Ingat saya
+                </label>
+                <a href="/index.html#kontak" style="color:var(--ld-green-primary);">Lupa password?</a>
+              </div>
+
+              <div>
+                <button type="submit" id="btn-login" class="ld-btn-primary">Login ke Sistem &rarr;</button>
+              </div>
+            </form>
+
+            <p class="mb-0" style="font-weight:600;font-size:0.875rem;">
+              <a href="/register.html" style="color:var(--ld-green-primary);">Belum punya akun warga? Daftar Sekarang</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="ld-public-footer"></div>
+
+    <script type="module" src="/vendor/bootstrap6/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+      import { apiFetch, mountPublicChrome } from '/assets/js/public-common.js'
+
+      const existingUser = await mountPublicChrome('login')
+      if (existingUser) {
+        window.location.href = existingUser.role === 'admin' ? '/admin/index.html' : '/warga/dashboard.html'
+      }
+
+      const alertEl = document.getElementById('login-alert')
+      document.getElementById('ld-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        alertEl.classList.add('d-none')
+        const btn = document.getElementById('btn-login')
+        btn.disabled = true
+        btn.textContent = 'Memeriksa akun...'
+
+        try {
+          const res = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            body: {
+              identifier: document.getElementById('identifier').value.trim(),
+              password: document.getElementById('password').value
+            }
+          })
+          window.location.href = res.redirect
+        } catch (err) {
+          alertEl.textContent = err.message
+          alertEl.classList.remove('d-none')
+          btn.disabled = false
+          btn.innerHTML = 'Login ke Sistem &rarr;'
+        }
+      })
+    </script>
+  </body>
+</html>

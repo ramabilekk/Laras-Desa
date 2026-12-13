@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form CRUD Data Warga — Admin LarasDesa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/vendor/adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="/assets/css/admin-theme.css?v=2">
+  </head>
+  <body class="layout-fixed sidebar-expand-lg">
+    <div class="app-wrapper">
+      <div id="ld-admin-header-slot"></div>
+      <div id="ld-admin-sidebar-slot"></div>
+
+      <main class="app-main ld-admin-main">
+        <div class="container-fluid px-0">
+          <!-- Figma 08. Admin - CRUD Data Warga -->
+          <div class="ld-admin-panel">
+            <div id="form-msg" class="d-none p-3 mb-3" style="border-radius:8px;font-weight:600;font-size:0.875rem;"></div>
+
+            <form id="warga-crud-form" class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="nik" class="ld-label">NIK (16 Digit) *</label>
+                <input id="nik" name="nik" type="text" maxlength="16" inputmode="numeric" class="ld-control" placeholder="3204121506850001" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="nama" class="ld-label">Nama Lengkap *</label>
+                <input id="nama" name="nama" type="text" class="ld-control" placeholder="Hendra Wijaya" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="rt_rw" class="ld-label">RT / RW *</label>
+                <select id="rt_rw" name="rt_rw" class="ld-control" required>
+                  <option value="RT 01 / RW 01">RT 01 / RW 01</option>
+                  <option value="RT 02 / RW 01">RT 02 / RW 01</option>
+                  <option value="RT 01 / RW 02">RT 01 / RW 02</option>
+                  <option value="RT 02 / RW 02">RT 02 / RW 02</option>
+                  <option value="RT 03 / RW 02">RT 03 / RW 02</option>
+                  <option value="RT 01 / RW 03">RT 01 / RW 03</option>
+                  <option value="RT 02 / RW 03">RT 02 / RW 03</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="no_hp" class="ld-label">No. HP / WhatsApp *</label>
+                <input id="no_hp" name="no_hp" type="tel" class="ld-control" placeholder="0812-3456-7890" required>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="jenis_kelamin" class="ld-label">Jenis Kelamin</label>
+                <select id="jenis_kelamin" name="jenis_kelamin" class="ld-control">
+                  <option value="L">Laki-laki</option>
+                  <option value="P">Perempuan</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="pekerjaan" class="ld-label">Pekerjaan</label>
+                <input id="pekerjaan" name="pekerjaan" type="text" class="ld-control" placeholder="Wiraswasta / Petani / Guru">
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="status_kependudukan" class="ld-label">Status Kependudukan</label>
+                <select id="status_kependudukan" name="status_kependudukan" class="ld-control">
+                  <option value="Aktif">Aktif</option>
+                  <option value="Pindah">Pindah</option>
+                  <option value="Meninggal">Meninggal</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="alamat" class="ld-label">Alamat Lengkap *</label>
+                <textarea id="alamat" name="alamat" class="ld-control" placeholder="Dusun I, Jl. Melati No. 12, Desa Sukamaju" required></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button type="submit" id="btn-save" class="ld-btn-primary">Simpan Data Warga &#10003;</button>
+                <a href="/admin/warga.html" class="ld-btn-secondary">Batal</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/adminlte/js/adminlte.min.js"></script>
+    <script type="module">
+      import { apiFetch, mountAdminShell, showBannerMessage } from '/assets/js/admin-common.js?v=2'
+
+      const editId = new URLSearchParams(window.location.search).get('id')
+      await mountAdminShell({
+        activeMenu: 'warga',
+        title: editId ? 'Edit Data Warga' : 'Form CRUD Data Warga',
+        subtitle: 'Tambah atau perbarui data kependudukan (NIK, Nama, Alamat, RT/RW, No HP)'
+      })
+
+      if (editId) {
+        const { item } = await apiFetch(`/api/admin/residents/${editId}`)
+        document.getElementById('nik').value = item.nik || ''
+        document.getElementById('nama').value = item.nama || ''
+        document.getElementById('rt_rw').value = item.rt_rw || 'RT 01 / RW 01'
+        document.getElementById('no_hp').value = item.no_hp || ''
+        document.getElementById('jenis_kelamin').value = item.jenis_kelamin || 'L'
+        document.getElementById('pekerjaan').value = item.pekerjaan || ''
+        document.getElementById('status_kependudukan').value = item.status_kependudukan || 'Aktif'
+        document.getElementById('alamat').value = item.alamat || ''
+      }
+
+      document.getElementById('warga-crud-form').addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const payload = {
+          nik: document.getElementById('nik').value.trim(),
+          nama: document.getElementById('nama').value.trim(),
+          rt_rw: document.getElementById('rt_rw').value,
+          no_hp: document.getElementById('no_hp').value.trim(),
+          jenis_kelamin: document.getElementById('jenis_kelamin').value,
+          pekerjaan: document.getElementById('pekerjaan').value.trim(),
+          status_kependudukan: document.getElementById('status_kependudukan').value,
+          alamat: document.getElementById('alamat').value.trim()
+        }
+        try {
+          if (editId) {
+            await apiFetch(`/api/admin/residents/${editId}`, { method: 'PUT', body: payload })
+          } else {
+            await apiFetch('/api/admin/residents', { method: 'POST', body: payload })
+          }
+          window.location.href = '/admin/warga.html'
+        } catch (err) {
+          showBannerMessage('form-msg', err.message, 'error')
+        }
+      })
+    </script>
+  </body>
+</html>
