@@ -15,5 +15,6 @@ npm-debug.log*
 # Environment & OS files
 .env
 .env.*
+.vercel
 .DS_Store
 Thumbs.db

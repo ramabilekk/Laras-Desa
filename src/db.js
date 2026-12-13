@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const ROOT_DIR = path.resolve(__dirname, '..')
-const DATA_DIR = path.join(ROOT_DIR, 'data')
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'larasdesa-data')
+  : path.join(ROOT_DIR, 'data')
 const DB_PATH = path.join(DATA_DIR, 'larasdesa.db')
 
 if (!fs.existsSync(DATA_DIR)) {
@@ -16,7 +18,11 @@ if (!fs.existsSync(DATA_DIR)) {
 export const db = new DatabaseSync(DB_PATH)
 
 db.exec('PRAGMA foreign_keys = ON;')
-db.exec('PRAGMA journal_mode = WAL;')
+try {
+  db.exec('PRAGMA journal_mode = WAL;')
+} catch {
+  // Fallback safely on filesystems that disallow WAL
+}
 
 export function initSchema() {
   db.exec(`
